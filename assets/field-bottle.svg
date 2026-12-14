@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 540">
+  <defs><linearGradient id="bg" x2="0" y2="1"><stop stop-color="#d9e3dc"/><stop offset="1" stop-color="#b8c9bc"/></linearGradient><linearGradient id="bottle" x2="1" y2="1"><stop stop-color="#e9eee2"/><stop offset="1" stop-color="#b7c9b6"/></linearGradient></defs>
+  <rect width="500" height="540" fill="url(#bg)"/><circle cx="373" cy="123" r="84" fill="#f2f1e7" opacity=".5"/>
+  <path d="M222 124h56v54c0 20 61 33 61 93v142c0 28-21 49-49 49h-80c-28 0-49-21-49-49V271c0-60 61-73 61-93z" fill="url(#bottle)" stroke="#819681" stroke-width="4"/>
+  <rect x="219" y="94" width="62" height="50" rx="8" fill="#526c58"/><path d="M187 276h142" stroke="#8ba08b" stroke-width="4"/><path d="M201 320h114" stroke="#8ba08b" stroke-width="3" opacity=".6"/>
+  <path d="M216 361c20-17 42-17 62 0-20 16-42 16-62 0Z" fill="#71906c"/><path d="M247 341v39" stroke="#4e704d" stroke-width="3"/>
+  <ellipse cx="250" cy="454" rx="101" ry="19" fill="#677a67" opacity=".22"/>
+</svg>
