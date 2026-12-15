@@ -14,8 +14,8 @@
       href="assets/favicon.svg"
       type="image/svg+xml"
     />
-    <link rel="stylesheet" href="styles.css?v=20261215-category-clarity-1" />
-    <script src="app.js?v=20261215-preview-polish-1" defer></script>
+    <link rel="stylesheet" href="styles.css?v=20261215-hero-carousel-2" />
+    <script src="app.js?v=20261215-hero-carousel-2" defer></script>
   </head>
   <body>
     <div class="announcement">
@@ -86,13 +86,18 @@
           <a class="hero-cta" href="#discover">Explore the sample collection <span aria-hidden="true">↗</span></a>
           <p class="hero-note">A work in progress, built for independent shops.</p>
         </div>
-        <div class="hero-art" aria-label="A curated collection of home and lifestyle finds" role="img">
-          <div class="hero-image hero-image-main"></div>
-          <div class="hero-image hero-image-small"></div>
-          <div class="hero-sticker"><span>good<br />things</span><span class="sticker-star">✳</span></div>
-          <div class="hero-caption"><span class="caption-line"></span> A marketplace in the making</div>
+        <div class="hero-art" role="region" aria-roledescription="carousel" aria-label="Featured marketplace photography">
+          <div class="hero-image hero-image-main" aria-hidden="true"></div>
+          <div class="hero-image hero-image-small" aria-hidden="true"></div>
+          <div class="hero-sticker" aria-hidden="true"><span>good<br />things</span><span class="sticker-star">✳</span></div>
+          <div class="hero-caption"><span class="caption-line" aria-hidden="true"></span><span id="hero-slide-caption">A marketplace in the making</span></div>
+          <div class="hero-slider-controls" aria-label="Featured image controls">
+            <button class="hero-slide-button" type="button" id="hero-previous" aria-label="Previous featured image">‹</button>
+            <span class="hero-index" id="hero-index" aria-live="polite" aria-atomic="true">01 / 04</span>
+            <button class="hero-slide-button" type="button" id="hero-next" aria-label="Next featured image">›</button>
+            <button class="hero-slide-button hero-slide-toggle" type="button" id="hero-toggle" aria-label="Pause slideshow" aria-pressed="false">Ⅱ</button>
+          </div>
         </div>
-        <div class="hero-index" aria-hidden="true">01 / 04</div>
       </section>
 
       <section class="trust-strip" aria-label="Marketplace values">

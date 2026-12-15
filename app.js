@@ -297,6 +297,92 @@ function showToast(message) {
   toastTimer = setTimeout(() => toast.classList.remove("visible"), 2400);
 }
 
+function initializeHeroSlider() {
+  const hero = document.querySelector(".hero");
+  if (!hero || hero.hidden) return;
+
+  const slides = [
+    { main: "assets/photos/hero-room.jpg", detail: "assets/photos/hero-detail.jpg", caption: "A marketplace in the making" },
+    { main: "assets/photos/everyday-look.jpg", detail: "assets/photos/white-tee.jpg", caption: "Everyday finds, with a little more you" },
+    { main: "assets/photos/maker-studio.jpg", detail: "assets/photos/plant-pot.jpg", caption: "Thoughtful details for your space" },
+    { main: "assets/photos/canvas-sneakers.jpg", detail: "assets/photos/sunglasses.jpg", caption: "Fresh picks for wherever you’re headed" },
+  ];
+  const art = hero.querySelector(".hero-art");
+  const mainImage = art.querySelector(".hero-image-main");
+  const detailImage = art.querySelector(".hero-image-small");
+  const caption = document.querySelector("#hero-slide-caption");
+  const indexLabel = document.querySelector("#hero-index");
+  const toggleButton = document.querySelector("#hero-toggle");
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  let currentIndex = 0;
+  let timer;
+  let transitionTimer;
+  let userPaused = reducedMotion.matches;
+  let interacting = false;
+
+  function updateSlide(nextIndex, animate = true) {
+    currentIndex = (nextIndex + slides.length) % slides.length;
+    const slide = slides[currentIndex];
+    const applySlide = () => {
+      mainImage.style.backgroundImage = `url("${slide.main}?v=20261215-hero-carousel-1"), url("assets/hero-room.svg")`;
+      detailImage.style.backgroundImage = `url("${slide.detail}?v=20261215-hero-carousel-1"), url("assets/plant-pot.svg")`;
+      caption.textContent = slide.caption;
+      indexLabel.textContent = `${String(currentIndex + 1).padStart(2, "0")} / ${String(slides.length).padStart(2, "0")}`;
+    };
+
+    if (animate && !reducedMotion.matches) {
+      art.classList.add("is-changing");
+      clearTimeout(transitionTimer);
+      transitionTimer = setTimeout(() => {
+        applySlide();
+        requestAnimationFrame(() => art.classList.remove("is-changing"));
+      }, 300);
+    } else {
+      art.classList.remove("is-changing");
+      applySlide();
+    }
+  }
+
+  function stopAutoplay() {
+    clearInterval(timer);
+    timer = undefined;
+  }
+
+  function startAutoplay() {
+    if (timer || userPaused || interacting || document.hidden) return;
+    timer = setInterval(() => updateSlide(currentIndex + 1), 5500);
+  }
+
+  function setPaused(paused) {
+    userPaused = paused;
+    toggleButton.setAttribute("aria-pressed", String(paused));
+    toggleButton.setAttribute("aria-label", paused ? "Resume slideshow" : "Pause slideshow");
+    toggleButton.textContent = paused ? "▶" : "Ⅱ";
+    if (paused) stopAutoplay();
+    else startAutoplay();
+  }
+
+  document.querySelector("#hero-previous").addEventListener("click", () => updateSlide(currentIndex - 1));
+  document.querySelector("#hero-next").addEventListener("click", () => updateSlide(currentIndex + 1));
+  toggleButton.addEventListener("click", () => setPaused(!userPaused));
+  art.addEventListener("pointerenter", () => { interacting = true; stopAutoplay(); });
+  art.addEventListener("pointerleave", () => { interacting = false; startAutoplay(); });
+  art.addEventListener("focusin", () => { interacting = true; stopAutoplay(); });
+  art.addEventListener("focusout", (event) => {
+    if (!art.contains(event.relatedTarget)) {
+      interacting = false;
+      startAutoplay();
+    }
+  });
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) stopAutoplay();
+    else startAutoplay();
+  });
+
+  updateSlide(0, false);
+  startAutoplay();
+}
+
 function addToCart(id) {
   const product = products.find((item) => item.id === id);
   if (!product) return;
@@ -440,5 +526,6 @@ document.querySelector("#current-year").textContent = new Date().getFullYear();
 
 renderCategories();
 renderCategoryPage();
+initializeHeroSlider();
 renderProducts();
 renderCart();
