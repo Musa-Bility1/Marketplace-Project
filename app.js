@@ -62,28 +62,28 @@ const products = [
 ];
 
 const productPhotos = {
-  "assets/stoneware-mug.svg": "assets/photos/stoneware-mug.jpg",
-  "assets/everyday-tote.svg": "assets/photos/everyday-tote.jpg",
-  "assets/portable-speaker.svg": "assets/photos/portable-speaker.jpg",
-  "assets/linen-throw.svg": "assets/photos/linen-throw.jpg",
-  "assets/field-bottle.svg": "assets/photos/field-bottle.jpg",
-  "assets/sunny-print.svg": "assets/photos/sunny-print.jpg",
-  "assets/leather-wallet.svg": "assets/photos/leather-wallet.jpg",
-  "assets/plant-pot.svg": "assets/photos/plant-pot.jpg",
-  "assets/beauty-balm.svg": "assets/photos/beauty-balm.jpg",
-  "assets/trail-shoes.svg": "assets/photos/trail-shoes.jpg",
-  "assets/kids-rainbow.svg": "assets/photos/kids-rainbow.jpg",
-  "assets/book-cover.svg": "assets/photos/book-cover.jpg",
-  "assets/pantry-honey.svg": "assets/photos/pantry-honey.jpg",
-  "assets/jewelry-hoops.svg": "assets/photos/jewelry-hoops.jpg",
-  "assets/vintage-lamp.svg": "assets/photos/vintage-lamp.jpg",
-  "assets/pet-bed.svg": "assets/photos/pet-bed.jpg",
-  "assets/photos/white-tee.jpg": "assets/photos/white-tee.jpg",
-  "assets/photos/everyday-look.jpg": "assets/photos/everyday-look.jpg",
-  "assets/photos/canvas-sneakers.jpg": "assets/photos/canvas-sneakers.jpg",
-  "assets/photos/everyday-shoes.jpg": "assets/photos/everyday-shoes.jpg",
-  "assets/photos/sunglasses.jpg": "assets/photos/sunglasses.jpg",
-  "assets/photos/wristwatch.jpg": "assets/photos/wristwatch.jpg",
+  "assets/stoneware-mug.svg": "assets/photos/stoneware-mug.jpg?v=20261215-real-photos-2",
+  "assets/everyday-tote.svg": "assets/photos/everyday-tote.jpg?v=20261215-real-photos-2",
+  "assets/portable-speaker.svg": "assets/photos/portable-speaker.jpg?v=20261215-real-photos-2",
+  "assets/linen-throw.svg": "assets/photos/linen-throw.jpg?v=20261215-real-photos-2",
+  "assets/field-bottle.svg": "assets/photos/field-bottle.jpg?v=20261215-real-photos-2",
+  "assets/sunny-print.svg": "assets/photos/sunny-print.jpg?v=20261215-real-photos-2",
+  "assets/leather-wallet.svg": "assets/photos/leather-wallet.jpg?v=20261215-real-photos-2",
+  "assets/plant-pot.svg": "assets/photos/plant-pot.jpg?v=20261215-real-photos-2",
+  "assets/beauty-balm.svg": "assets/photos/beauty-balm.jpg?v=20261215-real-photos-2",
+  "assets/trail-shoes.svg": "assets/photos/trail-shoes.jpg?v=20261215-real-photos-2",
+  "assets/kids-rainbow.svg": "assets/photos/kids-rainbow.jpg?v=20261215-real-photos-2",
+  "assets/book-cover.svg": "assets/photos/book-cover.jpg?v=20261215-real-photos-2",
+  "assets/pantry-honey.svg": "assets/photos/pantry-honey.jpg?v=20261215-real-photos-2",
+  "assets/jewelry-hoops.svg": "assets/photos/jewelry-hoops.jpg?v=20261215-real-photos-2",
+  "assets/vintage-lamp.svg": "assets/photos/vintage-lamp.jpg?v=20261215-real-photos-2",
+  "assets/pet-bed.svg": "assets/photos/pet-bed.jpg?v=20261215-real-photos-2",
+  "assets/photos/white-tee.jpg": "assets/photos/white-tee.jpg?v=20261215-real-photos-2",
+  "assets/photos/everyday-look.jpg": "assets/photos/everyday-look.jpg?v=20261215-real-photos-2",
+  "assets/photos/canvas-sneakers.jpg": "assets/photos/canvas-sneakers.jpg?v=20261215-real-photos-2",
+  "assets/photos/everyday-shoes.jpg": "assets/photos/everyday-shoes.jpg?v=20261215-real-photos-2",
+  "assets/photos/sunglasses.jpg": "assets/photos/sunglasses.jpg?v=20261215-real-photos-2",
+  "assets/photos/wristwatch.jpg": "assets/photos/wristwatch.jpg?v=20261215-real-photos-2",
 };
 
 const productGrid = document.querySelector("#product-grid");
@@ -203,7 +203,7 @@ function renderCategoryPage() {
     category.description || `Explore ${categoryProducts.length} thoughtful finds from independent shops in ${category.name.toLowerCase()}.`;
   document.querySelector("#category-breadcrumb-name").textContent = category.name;
   const image = document.querySelector("#category-cover-image");
-  image.src = coverImage;
+  image.src = `${coverImage}${coverImage.includes("?") ? "&" : "?"}v=20261215-real-photos-2`;
   image.alt = coverProduct?.alt || `${category.name} collection`;
 }
 
