@@ -1,6 +1,8 @@
 const categories = [
+  { name: "Clothing", short: "Clothing", icon: "◈", tone: "rose", cover: "assets/photos/everyday-look.jpg", description: "Everyday layers and small-label finds from independent makers." },
+  { name: "Shoes", short: "Shoes", icon: "↗", tone: "blue", cover: "assets/photos/canvas-sneakers.jpg", description: "Find a fresh pair for the everyday, the outdoors, and the in-between." },
+  { name: "Accessories", short: "Accessories", icon: "◇", tone: "peach", cover: "assets/photos/sunglasses.jpg", description: "The finishing touches, from useful everyday pieces to keepsakes." },
   { name: "Home & living", short: "Home", icon: "⌂", tone: "sage" },
-  { name: "Fashion", short: "Fashion", icon: "◈", tone: "rose" },
   { name: "Electronics", short: "Electronics", icon: "⌁", tone: "blue" },
   { name: "Beauty & wellness", short: "Beauty", icon: "✿", tone: "peach" },
   { name: "Sports & outdoors", short: "Outdoors", icon: "↟", tone: "green" },
@@ -11,20 +13,21 @@ const categories = [
   { name: "Art & collectibles", short: "Art", icon: "✳", tone: "blue" },
   { name: "Pets", short: "Pets", icon: "♡", tone: "peach" },
   { name: "Handmade & vintage", short: "Handmade", icon: "✧", tone: "sage" },
+  { name: "Garden & plants", short: "Garden", icon: "❋", tone: "green", cover: "assets/photos/plant-pot.jpg" },
 ];
 
 const products = [
   { id: "stoneware-mug", name: "Sunday stoneware mug", shop: "Morrow Studio", category: "Home & living", price: 32, rating: 4.9, reviews: 28, badge: "Bestseller", handmade: true, image: "assets/stoneware-mug.svg", alt: "Handmade ceramic mug on a light table", description: "A favorite for slow mornings. Wheel-thrown stoneware with a soft, tactile glaze; each piece has its own little character.", location: "Portland, Oregon" },
-  { id: "everyday-tote", name: "Everyday market tote", shop: "Field Notes Supply", category: "Fashion", price: 38, rating: 4.8, reviews: 16, badge: "Just in", image: "assets/everyday-tote.svg", alt: "Natural canvas tote bag", description: "A sturdy, everyday carry-all cut from natural cotton canvas, with plenty of room for market runs and little adventures.", location: "Brooklyn, New York" },
+  { id: "everyday-tote", name: "Woven everyday handbag", shop: "Field Notes Supply", category: "Accessories", price: 38, rating: 4.8, reviews: 16, badge: "Just in", image: "assets/everyday-tote.svg", alt: "Woven orange handbag with a rounded handle", description: "A woven statement bag with an easy top handle and room for the everyday essentials.", location: "Brooklyn, New York" },
   { id: "portable-speaker", name: "Mini wireless speaker", shop: "Good Form Audio", category: "Electronics", price: 64, rating: 4.9, reviews: 42, badge: "Bestseller", image: "assets/portable-speaker.svg", alt: "Compact wireless speaker", description: "Pocket-sized sound with a warm finish and an easy-to-carry shape. Pair it with your phone and take your playlist anywhere.", location: "Austin, Texas" },
   { id: "linen-throw", name: "Soft-knit linen throw", shop: "Common Thread", category: "Home & living", price: 88, rating: 5.0, reviews: 12, badge: "", image: "assets/linen-throw.svg", alt: "Textured throw blanket in a warm living room", description: "An airy, naturally textured layer for a sofa, a reading chair, or a cool evening outside.", location: "Hudson Valley, New York" },
   { id: "field-bottle", name: "Field day water bottle", shop: "Outside Together", category: "Sports & outdoors", price: 29, rating: 4.7, reviews: 31, badge: "Bestseller", image: "assets/field-bottle.svg", alt: "Reusable water bottle", description: "A reusable companion for the long way home. The double-wall design keeps drinks cold while you explore.", location: "Boulder, Colorado" },
   { id: "sunny-print", name: "A little sunshine print", shop: "June House Press", category: "Art & collectibles", price: 24, rating: 4.9, reviews: 21, badge: "Just in", image: "assets/sunny-print.svg", alt: "Colorful abstract art print", description: "A small-batch art print to bring a brighter note to your wall. Printed on archival, responsibly sourced paper.", location: "Chicago, Illinois" },
-  { id: "leather-wallet", name: "Everyday leather wallet", shop: "Oak & Hide", category: "Fashion", price: 48, rating: 4.8, reviews: 19, badge: "", image: "assets/leather-wallet.svg", alt: "Leather wallet crafted by an independent maker", description: "A slim, thoughtfully stitched wallet made to soften and develop character with everyday use.", location: "Nashville, Tennessee" },
+  { id: "leather-wallet", name: "Everyday leather wallet", shop: "Oak & Hide", category: "Accessories", price: 48, rating: 4.8, reviews: 19, badge: "", image: "assets/leather-wallet.svg", alt: "Leather wallet crafted by an independent maker", description: "A slim, thoughtfully stitched wallet made to soften and develop character with everyday use.", location: "Nashville, Tennessee" },
   { id: "plant-pot", name: "Little green ceramic pot", shop: "Morrow Studio", category: "Home & living", price: 42, rating: 4.9, reviews: 14, badge: "Handmade", handmade: true, image: "assets/plant-pot.svg", alt: "Small houseplant in a ceramic pot", description: "A handmade ceramic home for a favorite little plant. Includes a drainage hole and a matching saucer.", location: "Portland, Oregon" },
   { id: "glow-balm", name: "Everyday glow balm", shop: "Soft Ritual", category: "Beauty & wellness", price: 26, rating: 4.8, reviews: 37, badge: "Just in", image: "assets/beauty-balm.svg", alt: "Natural skincare balm in a glass jar", description: "A simple, fragrance-light balm for dry hands and little patches that need extra care. Made in small batches.", location: "Santa Fe, New Mexico" },
   { id: "botanical-soap", name: "Garden-side soap trio", shop: "Soft Ritual", category: "Beauty & wellness", price: 22, rating: 4.9, reviews: 24, badge: "Handmade", handmade: true, image: "assets/beauty-balm.svg", alt: "Small-batch botanical bath and body care", description: "Three gentle plant-oil soaps, poured and cut by hand. A lovely little reset for the sink or shower.", location: "Santa Fe, New Mexico" },
-  { id: "trail-sneakers", name: "Weekend trail runners", shop: "Outside Together", category: "Sports & outdoors", price: 96, rating: 4.8, reviews: 17, badge: "Just in", image: "assets/trail-shoes.svg", alt: "Lightweight trail running shoes", description: "A lightweight, grippy pair for forest paths and neighborhood loops. Built for everyday miles, not just race day.", location: "Boulder, Colorado" },
+  { id: "trail-sneakers", name: "Red road-running sneakers", shop: "Outside Together", category: "Shoes", price: 96, rating: 4.8, reviews: 17, badge: "Just in", image: "assets/trail-shoes.svg", alt: "Red performance running shoe", description: "A lightweight road-running shoe with a cushioned sole and a bright colorway.", location: "Boulder, Colorado" },
   { id: "camp-mug", name: "Enamel camp cup", shop: "Juniper Works", category: "Sports & outdoors", price: 19, rating: 4.7, reviews: 52, badge: "Bestseller", image: "assets/stoneware-mug.svg", alt: "A reusable cup for camping and everyday use", description: "A durable, easy-to-pack cup that belongs by the campfire just as much as it does on your kitchen shelf.", location: "Bend, Oregon" },
   { id: "wooden-rainbow", name: "Stacking rainbow set", shop: "Small Wonder Co.", category: "Kids & baby", price: 36, rating: 5.0, reviews: 18, badge: "Handmade", handmade: true, image: "assets/kids-rainbow.svg", alt: "Colorful wooden stacking toy", description: "A cheerful wooden stacking set for open-ended play. Smoothly sanded and finished with child-safe colors.", location: "Madison, Wisconsin" },
   { id: "soft-rattle", name: "Little cloud rattle", shop: "Small Wonder Co.", category: "Kids & baby", price: 18, rating: 4.9, reviews: 33, badge: "Just in", image: "assets/kids-rainbow.svg", alt: "Soft handmade baby toy", description: "A soft, lightweight first rattle stitched from gentle cotton fabric. Made in a tiny studio with lots of care.", location: "Madison, Wisconsin" },
@@ -40,7 +43,7 @@ const products = [
   { id: "walk-kit", name: "Neighborhood walk kit", shop: "Good Dog Goods", category: "Pets", price: 32, rating: 4.8, reviews: 20, badge: "Just in", image: "assets/pet-bed.svg", alt: "Pet walking accessories", description: "A handy set for the daily loop: a sturdy lead, treat pouch, and clip-on waste bag holder.", location: "Minneapolis, Minnesota" },
   { id: "hand-thrown-vase", name: "Sunday bud vase", shop: "Morrow Studio", category: "Handmade & vintage", price: 39, rating: 5.0, reviews: 17, badge: "Handmade", handmade: true, image: "assets/plant-pot.svg", alt: "Hand-thrown ceramic bud vase", description: "A hand-thrown bud vase with a softly uneven silhouette. Just right for one stem from the garden or the corner shop.", location: "Portland, Oregon" },
   { id: "woven-wall-hanging", name: "Woven wall hanging", shop: "Common Thread", category: "Handmade & vintage", price: 72, rating: 4.9, reviews: 9, badge: "Handmade", handmade: true, image: "assets/linen-throw.svg", alt: "Textural handmade woven wall hanging", description: "A one-off woven piece made slowly on a small loom with natural cotton and salvaged yarn.", location: "Hudson Valley, New York" },
-  { id: "soft-scarf", name: "Cloud-soft cotton scarf", shop: "Field Notes Supply", category: "Fashion", price: 46, rating: 4.8, reviews: 23, badge: "Under $50", image: "assets/linen-throw.svg", alt: "Soft woven cotton scarf", description: "A lightweight layer in a lovely, easy-to-wear texture. Woven in small batches from breathable cotton.", location: "Brooklyn, New York" },
+  { id: "soft-scarf", name: "Cloud-soft cotton sweatshirt", shop: "Field Notes Supply", category: "Clothing", price: 46, rating: 4.8, reviews: 23, badge: "Under $50", image: "assets/photos/everyday-look.jpg", alt: "Bright relaxed-fit cotton sweatshirt and matching pants", description: "A relaxed-fit cotton sweatshirt in a bright, feel-good color. Easy to layer and made for laid-back days.", location: "Brooklyn, New York" },
   { id: "desk-speaker", name: "Pocket radio speaker", shop: "Good Form Audio", category: "Electronics", price: 78, rating: 4.7, reviews: 19, badge: "Just in", image: "assets/portable-speaker.svg", alt: "Compact speaker for a desk or shelf", description: "A simple, portable speaker with tactile controls and an understated look for your desk or bedside.", location: "Austin, Texas" },
   { id: "daily-face-oil", name: "Daily botanical face oil", shop: "Soft Ritual", category: "Beauty & wellness", price: 34, rating: 4.9, reviews: 18, badge: "Under $50", image: "assets/beauty-balm.svg", alt: "Botanical personal care product", description: "A lightweight blend of plant oils made in small batches. A few drops go a long way in your evening routine.", location: "Santa Fe, New Mexico" },
   { id: "wooden-puzzle", name: "Little forest puzzle", shop: "Small Wonder Co.", category: "Kids & baby", price: 24, rating: 4.8, reviews: 14, badge: "Under $50", image: "assets/kids-rainbow.svg", alt: "Wooden puzzle for young children", description: "A chunky first puzzle inspired by forest friends. Easy for little hands to hold and made to last.", location: "Madison, Wisconsin" },
@@ -48,6 +51,14 @@ const products = [
   { id: "pantry-spice-set", name: "Sunday supper spice set", shop: "Golden Hour Pantry", category: "Food & drink", price: 30, rating: 4.9, reviews: 16, badge: "Just in", image: "assets/pantry-honey.svg", alt: "Small-batch cooking spice set", description: "Three small-batch spice blends for making weeknight suppers feel a little more special.", location: "Asheville, North Carolina" },
   { id: "silver-studs", name: "Little silver pebble studs", shop: "Tiny Orbit", category: "Jewelry", price: 36, rating: 4.9, reviews: 27, badge: "Under $50", image: "assets/jewelry-hoops.svg", alt: "Minimal handmade silver stud earrings", description: "Tiny, hand-finished sterling silver studs with a softly organic shape. Made for everyday wear.", location: "Los Angeles, California" },
   { id: "pet-bandana", name: "Sunday-best pet bandana", shop: "Good Dog Goods", category: "Pets", price: 17, rating: 4.8, reviews: 12, badge: "Under $50", image: "assets/everyday-tote.svg", alt: "Cotton bandana for a pet", description: "A washable cotton bandana for the four-legged member of the family. Available in an easy-tie shape.", location: "Minneapolis, Minnesota" },
+  { id: "everyday-tee", name: "Everyday cotton tee", shop: "Good Form Basics", category: "Clothing", price: 28, rating: 4.8, reviews: 35, badge: "Bestseller", image: "assets/photos/white-tee.jpg", alt: "White cotton T-shirt worn as an everyday basic", description: "A soft, easy-fitting cotton tee from an independent basics label. A reliable layer for every season.", location: "Los Angeles, California" },
+  { id: "weekend-set", name: "Weekend color set", shop: "Sunday Standard", category: "Clothing", price: 74, rating: 4.9, reviews: 12, badge: "Just in", image: "assets/photos/everyday-look.jpg", alt: "Bright matching casual outfit", description: "A relaxed two-piece look in a bright, feel-good color. Designed for slow weekends and sunny afternoons.", location: "Atlanta, Georgia" },
+  { id: "canvas-sneakers", name: "Low-top everyday sneaker", shop: "Outside Together", category: "Shoes", price: 68, rating: 4.7, reviews: 21, badge: "Bestseller", image: "assets/photos/canvas-sneakers.jpg", alt: "White and coral low-top sneaker", description: "A cushioned low-top sneaker in a clean white-and-coral colorway, made for everyday wear.", location: "Boulder, Colorado" },
+  { id: "floral-heels", name: "Garden party heels", shop: "June House Style", category: "Shoes", price: 82, rating: 4.8, reviews: 9, badge: "Just in", image: "assets/photos/everyday-shoes.jpg", alt: "Colorful floral high-heel shoes", description: "A playful pair for celebrations, dinners, and anywhere that could use a little color.", location: "Chicago, Illinois" },
+  { id: "round-sunglasses", name: "Round-frame sunglasses", shop: "Field Notes Supply", category: "Accessories", price: 42, rating: 4.8, reviews: 27, badge: "Bestseller", image: "assets/photos/sunglasses.jpg", alt: "Round-frame sunglasses with dark lenses", description: "Lightweight round frames with dark lenses and a timeless shape for bright days out.", location: "Brooklyn, New York" },
+  { id: "daily-watch", name: "Minimal daily watch", shop: "Good Form Goods", category: "Accessories", price: 64, rating: 4.7, reviews: 18, badge: "Just in", image: "assets/photos/wristwatch.jpg", alt: "Minimal white wristwatch", description: "A clean, understated watch with an easy everyday profile and a lightweight strap.", location: "Austin, Texas" },
+  { id: "windowsill-plant", name: "Easy-care windowsill plant", shop: "Little Leaf Nursery", category: "Garden & plants", price: 26, rating: 4.9, reviews: 16, badge: "Just in", image: "assets/plant-pot.svg", alt: "Leafy green houseplant in a ceramic pot", description: "A cheerful, easy-care plant to bring a little green to a bright windowsill or desk.", location: "Portland, Oregon" },
+  { id: "potting-set", name: "Small-space potting set", shop: "Little Leaf Nursery", category: "Garden & plants", price: 34, rating: 4.8, reviews: 11, badge: "Handmade", handmade: true, image: "assets/plant-pot.svg", alt: "Potted plant and simple gardening supplies", description: "A starter set for tending small indoor plants, with a ceramic pot and a few thoughtful growing essentials.", location: "Portland, Oregon" },
 ];
 
 const productPhotos = {
@@ -67,6 +78,12 @@ const productPhotos = {
   "assets/jewelry-hoops.svg": "assets/photos/jewelry-hoops.jpg",
   "assets/vintage-lamp.svg": "assets/photos/vintage-lamp.jpg",
   "assets/pet-bed.svg": "assets/photos/pet-bed.jpg",
+  "assets/photos/white-tee.jpg": "assets/photos/white-tee.jpg",
+  "assets/photos/everyday-look.jpg": "assets/photos/everyday-look.jpg",
+  "assets/photos/canvas-sneakers.jpg": "assets/photos/canvas-sneakers.jpg",
+  "assets/photos/everyday-shoes.jpg": "assets/photos/everyday-shoes.jpg",
+  "assets/photos/sunglasses.jpg": "assets/photos/sunglasses.jpg",
+  "assets/photos/wristwatch.jpg": "assets/photos/wristwatch.jpg",
 };
 
 const productGrid = document.querySelector("#product-grid");
@@ -87,7 +104,8 @@ const productDialog = document.querySelector("#product-dialog");
 const detailContent = document.querySelector("#detail-content");
 const pageSize = 12;
 
-let activeCategory = "All";
+const requestedCategory = new URLSearchParams(window.location.search).get("category");
+let activeCategory = categories.some((category) => category.name === requestedCategory) ? requestedCategory : "All";
 let activeFilter = "All";
 let visibleLimit = pageSize;
 let toastTimer;
@@ -144,22 +162,49 @@ function renderCategories() {
   const categoryGrid = document.querySelector("#category-grid");
   const categoriesWithAll = [{ name: "All", short: "Discover" }, ...categories];
   nav.replaceChildren(...categoriesWithAll.map((category) => {
-    const button = document.createElement("button");
-    button.className = `category-link${category.name === activeCategory ? " active" : ""}`;
-    button.type = "button";
-    button.dataset.category = category.name;
-    button.textContent = category.short;
-    button.setAttribute("aria-pressed", String(category.name === activeCategory));
-    return button;
+    const link = document.createElement("a");
+    const active = category.name === activeCategory;
+    link.className = `category-link${active ? " active" : ""}`;
+    link.href = category.name === "All" ? "index.html" : `index.html?category=${encodeURIComponent(category.name)}`;
+    link.textContent = category.short;
+    if (active) link.setAttribute("aria-current", "page");
+    return link;
   }));
   categoryGrid.replaceChildren(...categories.map((category) => {
-    const button = document.createElement("button");
-    button.type = "button";
-    button.className = `category-tile tone-${category.tone}`;
-    button.dataset.category = category.name;
-    button.innerHTML = `<span class="category-icon" aria-hidden="true">${category.icon}</span><span class="category-tile-label">${category.name}</span><span class="category-arrow" aria-hidden="true">↗</span>`;
-    return button;
+    const link = document.createElement("a");
+    link.className = `category-tile tone-${category.tone}`;
+    link.href = `index.html?category=${encodeURIComponent(category.name)}`;
+    link.innerHTML = `<span class="category-icon" aria-hidden="true">${category.icon}</span><span class="category-tile-label">${category.name}</span><span class="category-arrow" aria-hidden="true">↗</span>`;
+    return link;
   }));
+}
+
+function renderCategoryPage() {
+  const isCategoryPage = activeCategory !== "All";
+  const category = categories.find((item) => item.name === activeCategory);
+  document.querySelector("#category-masthead").hidden = !isCategoryPage;
+  document.querySelector(".hero").hidden = isCategoryPage;
+  document.querySelector(".trust-strip").hidden = isCategoryPage;
+  document.querySelector("#category-section").hidden = isCategoryPage;
+  document.querySelector(".seller-banner").hidden = isCategoryPage;
+  document.body.classList.toggle("is-category-page", isCategoryPage);
+
+  if (!category) {
+    document.title = "LibCart — Find your kind of good";
+    return;
+  }
+
+  const categoryProducts = products.filter((product) => product.category === category.name);
+  const coverProduct = categoryProducts[0];
+  const coverImage = category.cover || (coverProduct ? getProductPhoto(coverProduct) : "assets/photos/hero-room.jpg");
+  document.title = `${category.name} — LibCart`;
+  document.querySelector("#category-page-title").textContent = `Shop ${category.name}`;
+  document.querySelector("#category-page-description").textContent =
+    category.description || `Explore ${categoryProducts.length} thoughtful finds from independent shops in ${category.name.toLowerCase()}.`;
+  document.querySelector("#category-breadcrumb-name").textContent = category.name;
+  const image = document.querySelector("#category-cover-image");
+  image.src = coverImage;
+  image.alt = coverProduct?.alt || `${category.name} collection`;
 }
 
 function getVisibleProducts() {
@@ -205,6 +250,11 @@ function renderProducts() {
   }));
   emptyState.hidden = visible.length > 0;
   productGrid.hidden = visible.length === 0;
+  const heading = document.querySelector("#discover-title");
+  heading.replaceChildren(document.createTextNode(activeCategory === "All" ? "Worth a closer look" : `Shop ${activeCategory}`));
+  const headingAccent = document.createElement("span");
+  headingAccent.textContent = ".";
+  heading.append(headingAccent);
   document.querySelector("#results-count").textContent = `${visible.length} thoughtful finds${activeCategory === "All" ? "" : ` in ${activeCategory}`}`;
   document.querySelector("#show-more").hidden = visible.length <= visibleLimit;
   document.querySelector("#browse-more").hidden = visible.length === 0;
@@ -284,15 +334,9 @@ function setCartOpen(open) {
 }
 
 function selectCategory(category) {
-  activeCategory = categories.some((item) => item.name === category) ? category : "All";
-  visibleLimit = pageSize;
-  document.querySelectorAll(".category-link").forEach((button) => {
-    const active = button.dataset.category === activeCategory;
-    button.classList.toggle("active", active);
-    button.setAttribute("aria-pressed", String(active));
-  });
-  renderProducts();
-  document.querySelector("#discover").scrollIntoView({ behavior: "smooth", block: "start" });
+  window.location.href = category === "All"
+    ? "index.html"
+    : `index.html?category=${encodeURIComponent(category)}`;
 }
 
 function openDetails(id) {
@@ -325,14 +369,6 @@ document.querySelector("#search-form").addEventListener("submit", (event) => {
 searchInput.addEventListener("input", () => { visibleLimit = pageSize; renderProducts(); });
 sortSelect.addEventListener("change", () => { visibleLimit = pageSize; renderProducts(); });
 
-document.querySelector("#category-nav").addEventListener("click", (event) => {
-  const button = event.target.closest("[data-category]");
-  if (button) selectCategory(button.dataset.category);
-});
-document.querySelector("#category-grid").addEventListener("click", (event) => {
-  const button = event.target.closest("[data-category]");
-  if (button) selectCategory(button.dataset.category);
-});
 document.querySelector("#all-categories").addEventListener("click", () => selectCategory("All"));
 
 document.querySelectorAll(".filter-chip").forEach((button) => {
@@ -419,5 +455,6 @@ document.querySelector("#show-more").addEventListener("click", () => {
 document.querySelector("#current-year").textContent = new Date().getFullYear();
 
 renderCategories();
+renderCategoryPage();
 renderProducts();
 renderCart();

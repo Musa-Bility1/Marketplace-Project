@@ -14,7 +14,8 @@ Then visit `http://localhost:8000`.
 
 ## What's included
 
-- Twelve marketplace categories and a 34-item sample catalog
+- Fifteen marketplace categories and a 42-item sample catalog, including separate Clothing, Shoes, and Accessories collections
+- Shareable category landing pages with a category-specific photo, description, product count, and curated listings
 - Product search, category browsing, best seller/new/handmade/price filters, sorting, and progressive loading
 - Product detail dialog with maker, location, shipping, reviews, and add-to-bag actions
 - Shopping bag with quantity controls, subtotal, free-shipping progress, and local storage persistence

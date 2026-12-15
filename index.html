@@ -62,6 +62,20 @@
     <nav class="category-nav" id="category-nav" aria-label="Shop categories"></nav>
 
     <main>
+      <section class="category-masthead" id="category-masthead" aria-labelledby="category-page-title" hidden>
+        <div class="category-cover">
+          <img id="category-cover-image" src="" alt="" />
+          <span class="cover-label">Independent finds, picked for you</span>
+        </div>
+        <div class="category-intro">
+          <p class="category-breadcrumb"><a href="index.html">Discover</a><span aria-hidden="true">/</span><span id="category-breadcrumb-name"></span></p>
+          <p class="eyebrow">Good finds, this way</p>
+          <h1 id="category-page-title"></h1>
+          <p id="category-page-description"></p>
+          <a class="hero-cta" href="#discover">Shop this collection <span aria-hidden="true">↓</span></a>
+        </div>
+      </section>
+
       <section class="hero" aria-labelledby="hero-title">
         <div class="hero-copy">
           <p class="eyebrow"><span class="eyebrow-dot"></span> A little less ordinary</p>
@@ -93,7 +107,7 @@
         <p><span>✦</span> Good things travel</p>
       </section>
 
-      <section class="category-section" aria-labelledby="category-title">
+      <section class="category-section" id="category-section" aria-labelledby="category-title">
         <div class="section-heading category-heading">
           <div>
             <p class="eyebrow">A good place to start</p>
@@ -108,7 +122,7 @@
         <div class="section-heading">
           <div>
             <p class="eyebrow">The good stuff</p>
-            <h2>Worth a closer look<span>.</span></h2>
+            <h2 id="discover-title">Worth a closer look<span>.</span></h2>
             <p class="results-count" id="results-count"></p>
           </div>
           <label class="sort-control" for="sort-select">
