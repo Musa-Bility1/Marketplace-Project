@@ -51,22 +51,22 @@ const products = [
 ];
 
 const productPhotos = {
-  "assets/stoneware-mug.svg": "https://images.unsplash.com/photo-1514228742587-6b1558fcca3d?auto=format&fit=crop&w=900&q=85",
-  "assets/everyday-tote.svg": "https://images.unsplash.com/photo-1590874103328-eac38a683ce7?auto=format&fit=crop&w=900&q=85",
-  "assets/portable-speaker.svg": "https://images.unsplash.com/photo-1608043152269-423dbba4e7e1?auto=format&fit=crop&w=900&q=85",
-  "assets/linen-throw.svg": "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=900&q=85",
-  "assets/field-bottle.svg": "https://images.unsplash.com/photo-1602143407151-7111542de6e8?auto=format&fit=crop&w=900&q=85",
-  "assets/sunny-print.svg": "https://images.unsplash.com/photo-1541961017774-22349e4a1262?auto=format&fit=crop&w=900&q=85",
-  "assets/leather-wallet.svg": "https://images.unsplash.com/photo-1627123424574-724758594e93?auto=format&fit=crop&w=900&q=85",
-  "assets/plant-pot.svg": "https://images.unsplash.com/photo-1485955900006-10f4d324d411?auto=format&fit=crop&w=900&q=85",
-  "assets/beauty-balm.svg": "https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?auto=format&fit=crop&w=900&q=85",
-  "assets/trail-shoes.svg": "https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=900&q=85",
-  "assets/kids-rainbow.svg": "https://images.unsplash.com/photo-1599623560574-39d485900c95?auto=format&fit=crop&w=900&q=85",
-  "assets/book-cover.svg": "https://images.unsplash.com/photo-1544947950-fa07a98d237f?auto=format&fit=crop&w=900&q=85",
-  "assets/pantry-honey.svg": "https://images.unsplash.com/photo-1587049352851-8d4e89133924?auto=format&fit=crop&w=900&q=85",
-  "assets/jewelry-hoops.svg": "https://images.unsplash.com/photo-1611652022419-a9419f74343d?auto=format&fit=crop&w=900&q=85",
-  "assets/vintage-lamp.svg": "https://images.unsplash.com/photo-1507473885765-e6ed057f782c?auto=format&fit=crop&w=900&q=85",
-  "assets/pet-bed.svg": "https://images.unsplash.com/photo-1541599540903-216a46ca1dc0?auto=format&fit=crop&w=900&q=85",
+  "assets/stoneware-mug.svg": "assets/photos/stoneware-mug.jpg",
+  "assets/everyday-tote.svg": "assets/photos/everyday-tote.jpg",
+  "assets/portable-speaker.svg": "assets/photos/portable-speaker.jpg",
+  "assets/linen-throw.svg": "assets/photos/linen-throw.jpg",
+  "assets/field-bottle.svg": "assets/photos/field-bottle.jpg",
+  "assets/sunny-print.svg": "assets/photos/sunny-print.jpg",
+  "assets/leather-wallet.svg": "assets/photos/leather-wallet.jpg",
+  "assets/plant-pot.svg": "assets/photos/plant-pot.jpg",
+  "assets/beauty-balm.svg": "assets/photos/beauty-balm.jpg",
+  "assets/trail-shoes.svg": "assets/photos/trail-shoes.jpg",
+  "assets/kids-rainbow.svg": "assets/photos/kids-rainbow.jpg",
+  "assets/book-cover.svg": "assets/photos/book-cover.jpg",
+  "assets/pantry-honey.svg": "assets/photos/pantry-honey.jpg",
+  "assets/jewelry-hoops.svg": "assets/photos/jewelry-hoops.jpg",
+  "assets/vintage-lamp.svg": "assets/photos/vintage-lamp.jpg",
+  "assets/pet-bed.svg": "assets/photos/pet-bed.jpg",
 };
 
 const productGrid = document.querySelector("#product-grid");

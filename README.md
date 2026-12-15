@@ -18,8 +18,8 @@ Then visit `http://localhost:8000`.
 - Product search, category browsing, best seller/new/handmade/price filters, sorting, and progressive loading
 - Product detail dialog with maker, location, shipping, reviews, and add-to-bag actions
 - Shopping bag with quantity controls, subtotal, free-shipping progress, and local storage persistence
-- Favorites saved in local storage, responsive layouts, real product photography, and local SVG fallbacks
+- Favorites saved in local storage, responsive layouts, locally bundled real product photography, and local SVG fallbacks
 
 ## Prototype limitations
 
-Catalog, maker, price, shipping, and review data are sample content. Product photography is served from Unsplash and needs an internet connection; original local illustrations are used as fallbacks when photos cannot load. The storefront does not process orders or payments. A production marketplace still needs a backend for buyer and seller accounts, validated catalog and inventory, order management, and a payment provider integration.
+Catalog, maker, price, shipping, and review data are sample content. Product photographs are downloaded from Unsplash and bundled in `assets/photos`, so they load without external image requests; the Unsplash License is available at https://unsplash.com/license. Original local illustrations remain as image fallbacks. The storefront does not process orders or payments. A production marketplace still needs a backend for buyer and seller accounts, validated catalog and inventory, order management, and a payment provider integration.
