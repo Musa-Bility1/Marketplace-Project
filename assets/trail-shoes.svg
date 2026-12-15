@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 540">
+  <defs><linearGradient id="bg" x2="0" y2="1"><stop stop-color="#d9e3dc"/><stop offset="1" stop-color="#bbc8b9"/></linearGradient><linearGradient id="shoe" x2="1" y2="1"><stop stop-color="#e4ddd0"/><stop offset="1" stop-color="#b7a993"/></linearGradient></defs>
+  <rect width="500" height="540" fill="url(#bg)"/><path d="M0 380c95-58 191-45 283-10 87 32 149 22 217-5v175H0z" fill="#9caa91"/>
+  <path d="M80 326c54 8 98-18 134-77l62 39c19 49 67 72 133 83 21 4 38 21 38 44v20H93c-39 0-55-23-44-55 5-15 17-44 31-54Z" fill="url(#shoe)" stroke="#837761" stroke-width="5"/>
+  <path d="M213 254c14 27 31 45 58 57m-75-45 68 35m-84-19 64 34m-82-15 59 32" stroke="#778873" stroke-width="8" stroke-linecap="round"/>
+  <path d="M54 414h391c-3 25-18 40-44 40H93c-27 0-40-14-39-40Z" fill="#f0eadc"/><path d="M91 454h333" stroke="#7f7c67" stroke-width="4" stroke-dasharray="9 10"/>
+  <path d="M282 317c21 5 38 10 54 18" stroke="#bc6f56" stroke-width="10" stroke-linecap="round"/>
+</svg>

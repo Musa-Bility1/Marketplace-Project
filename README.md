@@ -1,6 +1,6 @@
 # LibCart
 
-A responsive general-marketplace storefront prototype built with plain HTML, CSS, and JavaScript.
+A responsive general-marketplace storefront prototype built with plain HTML, CSS, and JavaScript. No build step or external image/font service is required.
 
 ## Run locally
 
@@ -14,8 +14,12 @@ Then visit `http://localhost:8000`.
 
 ## What's included
 
-- Product discovery with category navigation, search, filters, and sorting
-- Add-to-bag controls, quantity updates, subtotal calculation, and cart persistence in local storage
-- Responsive storefront, seller call-to-action, and accessible cart drawer
+- Twelve marketplace categories and a 34-item sample catalog
+- Product search, category browsing, best seller/new/handmade/price filters, sorting, and progressive loading
+- Product detail dialog with maker, location, shipping, reviews, and add-to-bag actions
+- Shopping bag with quantity controls, subtotal, free-shipping progress, and local storage persistence
+- Favorites saved in local storage, responsive layouts, and original local SVG artwork
 
-This is a front-end prototype. Seller accounts, inventory, order processing, and payment checkout need a backend and payment provider integration before launch.
+## Prototype limitations
+
+Catalog, maker, price, shipping, and review data are sample content. The storefront does not process orders or payments. A production marketplace still needs a backend for buyer and seller accounts, validated catalog and inventory, order management, and a payment provider integration.

@@ -59,14 +59,7 @@
       </div>
     </header>
 
-    <nav class="category-nav" aria-label="Product categories">
-      <button class="category-link active" type="button" data-category="All">Discover</button>
-      <button class="category-link" type="button" data-category="Home">Home & living</button>
-      <button class="category-link" type="button" data-category="Style">Style</button>
-      <button class="category-link" type="button" data-category="Tech">Tech</button>
-      <button class="category-link" type="button" data-category="Outdoors">Outdoors</button>
-      <button class="category-link" type="button" data-category="Art">Art & objects</button>
-    </nav>
+    <nav class="category-nav" id="category-nav" aria-label="Shop categories"></nav>
 
     <main>
       <section class="hero" aria-labelledby="hero-title">
@@ -100,11 +93,23 @@
         <p><span>✦</span> Good things travel</p>
       </section>
 
+      <section class="category-section" aria-labelledby="category-title">
+        <div class="section-heading category-heading">
+          <div>
+            <p class="eyebrow">A good place to start</p>
+            <h2 id="category-title">Shop your kind of thing<span>.</span></h2>
+          </div>
+          <button class="subtle-button" id="all-categories" type="button">View everything <span>↗</span></button>
+        </div>
+        <div class="category-grid" id="category-grid"></div>
+      </section>
+
       <section class="discover-section" id="discover">
         <div class="section-heading">
           <div>
             <p class="eyebrow">The good stuff</p>
             <h2>Worth a closer look<span>.</span></h2>
+            <p class="results-count" id="results-count"></p>
           </div>
           <label class="sort-control" for="sort-select">
             <span>Sort by</span>
@@ -119,13 +124,14 @@
         <div class="filter-row" aria-label="Quick filters">
           <button class="filter-chip selected" type="button" data-filter="All">Everything</button>
           <button class="filter-chip" type="button" data-filter="Bestseller">Bestsellers</button>
-          <button class="filter-chip" type="button" data-filter="New">Just in</button>
+          <button class="filter-chip" type="button" data-filter="Just in">Just in</button>
           <button class="filter-chip" type="button" data-filter="Under $50">Under $50</button>
+          <button class="filter-chip" type="button" data-filter="Handmade">Handmade</button>
         </div>
         <div class="product-grid" id="product-grid" aria-live="polite"></div>
         <p class="empty-state" id="empty-state" hidden>No finds match that search. Try another one.</p>
-        <div class="browse-more">
-          <button class="outline-button" id="show-more" type="button">You’ve seen the good stuff <span>↓</span></button>
+        <div class="browse-more" id="browse-more">
+          <button class="outline-button" id="show-more" type="button">Show more good stuff <span>↓</span></button>
           <p>Thoughtful finds from <strong>small shops everywhere.</strong></p>
         </div>
       </section>
@@ -146,7 +152,7 @@
         <span class="wordmark-icon" aria-hidden="true">l</span>
         <span>libcart</span>
       </a>
-      <p>Good finds. Good people. © 2025 LibCart.</p>
+      <p>Good finds. Good people. © <span id="current-year"></span> LibCart.</p>
       <a href="#discover">Back to the good stuff ↑</a>
     </footer>
 
@@ -160,6 +166,10 @@
         <button class="icon-button" id="cart-close" type="button" aria-label="Close shopping bag">×</button>
       </div>
       <div class="cart-items" id="cart-items"></div>
+      <div class="shipping-progress" id="shipping-progress" hidden>
+        <p id="shipping-message"></p>
+        <div class="shipping-track"><span id="shipping-fill"></span></div>
+      </div>
       <div class="cart-empty" id="cart-empty">
         <span aria-hidden="true">✳</span>
         <p>Your bag’s taking a little breather.</p>
@@ -171,6 +181,10 @@
         <button class="dark-button checkout-button" id="checkout-button" type="button">Continue to checkout <span>↗</span></button>
       </div>
     </aside>
+    <dialog class="product-dialog" id="product-dialog" aria-labelledby="detail-name">
+      <button class="icon-button dialog-close" id="detail-close" type="button" aria-label="Close product details">×</button>
+      <div class="detail-layout" id="detail-content"></div>
+    </dialog>
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
   </body>
 </html>

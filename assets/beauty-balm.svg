@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 540">
+  <defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#eaded6"/><stop offset="1" stop-color="#d5c0b3"/></linearGradient><linearGradient id="jar" x2="1" y2="1"><stop stop-color="#b5ac89"/><stop offset="1" stop-color="#7c8c70"/></linearGradient></defs>
+  <rect width="500" height="540" fill="url(#bg)"/><circle cx="106" cy="111" r="77" fill="#f3eee5" opacity=".58"/>
+  <ellipse cx="251" cy="419" rx="151" ry="25" fill="#927c6c" opacity=".2"/><rect x="150" y="221" width="202" height="171" rx="24" fill="url(#jar)"/>
+  <path d="M163 250h176v113H163z" fill="#e9e3d6" opacity=".8"/><rect x="143" y="192" width="216" height="42" rx="10" fill="#f3efe6"/>
+  <path d="M159 203h184" stroke="#cec4b1" stroke-width="4"/><text x="251" y="290" text-anchor="middle" fill="#5b6b55" font-family="Georgia,serif" font-size="21">SOFT</text>
+  <text x="251" y="318" text-anchor="middle" fill="#65745e" font-family="Arial,sans-serif" font-size="12" letter-spacing="3">RITUAL</text>
+  <path d="M210 341c25-25 55-25 81 0-26 22-56 22-81 0Z" fill="#9ca783"/><path d="M250 325v34" stroke="#718166" stroke-width="3"/>
+  <ellipse cx="251" cy="396" rx="104" ry="11" fill="#6e7660" opacity=".35"/>
+</svg>

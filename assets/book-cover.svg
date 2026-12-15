@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 540">
+  <defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#deded0"/><stop offset="1" stop-color="#bec8b7"/></linearGradient><linearGradient id="cover" x2="1" y2="1"><stop stop-color="#617961"/><stop offset="1" stop-color="#385544"/></linearGradient></defs>
+  <rect width="500" height="540" fill="url(#bg)"/><path d="M92 416h331" stroke="#9e9a87" stroke-width="4"/><ellipse cx="260" cy="415" rx="145" ry="22" fill="#68725f" opacity=".2"/>
+  <g transform="rotate(-5 251 270)"><rect x="134" y="94" width="238" height="316" rx="5" fill="#d6c6a9"/><rect x="123" y="83" width="238" height="316" rx="5" fill="url(#cover)"/>
+  <path d="M146 105h192v268H146z" fill="none" stroke="#d6d5bd" stroke-width="2"/>
+  <circle cx="242" cy="195" r="53" fill="#dca66d"/><path d="M181 301c42-58 83-47 117-6 28-35 45-36 67-14v73H161z" fill="#b9bb91"/>
+  <text x="242" y="337" text-anchor="middle" fill="#f5eee0" font-family="Georgia,serif" font-size="20">a slower day</text>
+  <path d="M146 358h192" stroke="#d7ed9f" stroke-width="2"/></g>
+  <path d="M397 152c26-38 50-30 52-7 1 21-24 34-52 39" fill="#829174"/>
+</svg>
