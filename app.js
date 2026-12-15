@@ -105,6 +105,7 @@ const detailContent = document.querySelector("#detail-content");
 const pageSize = 12;
 
 const requestedCategory = new URLSearchParams(window.location.search).get("category");
+const isShopView = new URLSearchParams(window.location.search).get("view") === "shop";
 let activeCategory = categories.some((category) => category.name === requestedCategory) ? requestedCategory : "All";
 let activeFilter = "All";
 let visibleLimit = pageSize;
@@ -187,14 +188,23 @@ function renderCategoryPage() {
   const isCategoryPage = activeCategory !== "All";
   const category = categories.find((item) => item.name === activeCategory);
   document.querySelector("#category-masthead").hidden = !isCategoryPage;
-  document.querySelector(".hero").hidden = isCategoryPage;
-  document.querySelector(".trust-strip").hidden = isCategoryPage;
+  document.querySelector(".hero").hidden = isCategoryPage || isShopView;
+  document.querySelector(".trust-strip").hidden = isCategoryPage || isShopView;
   document.querySelector("#category-section").hidden = isCategoryPage;
-  document.querySelector(".seller-banner").hidden = isCategoryPage;
+  document.querySelector(".seller-banner").hidden = isCategoryPage || isShopView;
   document.body.classList.toggle("is-category-page", isCategoryPage);
+  document.body.classList.toggle("is-shop-page", isShopView && !isCategoryPage);
+  document.querySelectorAll(".primary-navigation a").forEach((link) => {
+    link.removeAttribute("aria-current");
+    if ((isShopView || isCategoryPage) && link.dataset.primaryPage === "shop") {
+      link.setAttribute("aria-current", "page");
+    } else if (!isShopView && !isCategoryPage && link.getAttribute("href") === "index.html") {
+      link.setAttribute("aria-current", "page");
+    }
+  });
 
   if (!category) {
-    document.title = "LibMarket — Find your kind of good";
+    document.title = isShopView ? "Shop — LibMarket" : "LibMarket — Find your kind of good";
     return;
   }
 
@@ -251,7 +261,10 @@ function renderProducts() {
   emptyState.hidden = visible.length > 0;
   productGrid.hidden = visible.length === 0;
   const heading = document.querySelector("#discover-title");
-  heading.replaceChildren(document.createTextNode(activeCategory === "All" ? "Worth a closer look" : `Shop ${activeCategory}`));
+  const headingText = activeCategory !== "All"
+    ? `Shop ${activeCategory}`
+    : isShopView ? "Shop all finds" : "Worth a closer look";
+  heading.replaceChildren(document.createTextNode(headingText));
   const headingAccent = document.createElement("span");
   headingAccent.textContent = ".";
   heading.append(headingAccent);
