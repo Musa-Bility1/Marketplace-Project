@@ -2,17 +2,17 @@ const categories = [
   { name: "Clothing", short: "Clothing", icon: "◈", tone: "rose", cover: "assets/photos/everyday-look.jpg", description: "Everyday layers and small-label finds from independent makers." },
   { name: "Shoes", short: "Shoes", icon: "↗", tone: "blue", cover: "assets/photos/canvas-sneakers.jpg", description: "Find a fresh pair for the everyday, the outdoors, and the in-between." },
   { name: "Accessories", short: "Accessories", icon: "◇", tone: "peach", cover: "assets/photos/sunglasses.jpg", description: "The finishing touches, from useful everyday pieces to keepsakes." },
-  { name: "Home & living", short: "Home", icon: "⌂", tone: "sage" },
-  { name: "Electronics", short: "Electronics", icon: "⌁", tone: "blue" },
-  { name: "Beauty & wellness", short: "Beauty", icon: "✿", tone: "peach" },
-  { name: "Sports & outdoors", short: "Outdoors", icon: "↟", tone: "green" },
-  { name: "Kids & baby", short: "Kids", icon: "☼", tone: "yellow" },
-  { name: "Books & media", short: "Books", icon: "▤", tone: "lavender" },
-  { name: "Food & drink", short: "Food", icon: "◉", tone: "orange" },
-  { name: "Jewelry", short: "Jewelry", icon: "◇", tone: "pink" },
-  { name: "Art & collectibles", short: "Art", icon: "✳", tone: "blue" },
-  { name: "Pets", short: "Pets", icon: "♡", tone: "peach" },
-  { name: "Handmade & vintage", short: "Handmade", icon: "✧", tone: "sage" },
+  { name: "Home & living", short: "Home", icon: "⌂", tone: "sage", cover: "assets/photos/hero-room.jpg" },
+  { name: "Electronics", short: "Electronics", icon: "⌁", tone: "blue", cover: "assets/photos/portable-speaker.jpg" },
+  { name: "Beauty & wellness", short: "Beauty", icon: "✿", tone: "peach", cover: "assets/photos/beauty-balm.jpg" },
+  { name: "Sports & outdoors", short: "Outdoors", icon: "↟", tone: "green", cover: "assets/photos/trail-shoes.jpg" },
+  { name: "Kids & baby", short: "Kids", icon: "☼", tone: "yellow", cover: "assets/photos/kids-rainbow.jpg" },
+  { name: "Books & media", short: "Books", icon: "▤", tone: "lavender", cover: "assets/photos/book-cover.jpg" },
+  { name: "Food & drink", short: "Food", icon: "◉", tone: "orange", cover: "assets/photos/pantry-honey.jpg" },
+  { name: "Jewelry", short: "Jewelry", icon: "◇", tone: "pink", cover: "assets/photos/jewelry-hoops.jpg" },
+  { name: "Art & collectibles", short: "Art", icon: "✳", tone: "blue", cover: "assets/photos/sunny-print.jpg" },
+  { name: "Pets", short: "Pets", icon: "♡", tone: "peach", cover: "assets/photos/pet-bed.jpg" },
+  { name: "Handmade & vintage", short: "Handmade", icon: "✧", tone: "sage", cover: "assets/photos/maker-studio.jpg" },
   { name: "Garden & plants", short: "Garden", icon: "❋", tone: "green", cover: "assets/photos/plant-pot.jpg" },
 ];
 
@@ -62,28 +62,28 @@ const products = [
 ];
 
 const productPhotos = {
-  "assets/stoneware-mug.svg": "assets/photos/stoneware-mug.jpg?v=20261215-real-photos-2",
-  "assets/everyday-tote.svg": "assets/photos/everyday-tote.jpg?v=20261215-real-photos-2",
-  "assets/portable-speaker.svg": "assets/photos/portable-speaker.jpg?v=20261215-real-photos-2",
-  "assets/linen-throw.svg": "assets/photos/linen-throw.jpg?v=20261215-real-photos-2",
-  "assets/field-bottle.svg": "assets/photos/field-bottle.jpg?v=20261215-real-photos-2",
-  "assets/sunny-print.svg": "assets/photos/sunny-print.jpg?v=20261215-real-photos-2",
-  "assets/leather-wallet.svg": "assets/photos/leather-wallet.jpg?v=20261215-real-photos-2",
-  "assets/plant-pot.svg": "assets/photos/plant-pot.jpg?v=20261215-real-photos-2",
-  "assets/beauty-balm.svg": "assets/photos/beauty-balm.jpg?v=20261215-real-photos-2",
-  "assets/trail-shoes.svg": "assets/photos/trail-shoes.jpg?v=20261215-real-photos-2",
-  "assets/kids-rainbow.svg": "assets/photos/kids-rainbow.jpg?v=20261215-real-photos-2",
-  "assets/book-cover.svg": "assets/photos/book-cover.jpg?v=20261215-real-photos-2",
-  "assets/pantry-honey.svg": "assets/photos/pantry-honey.jpg?v=20261215-real-photos-2",
-  "assets/jewelry-hoops.svg": "assets/photos/jewelry-hoops.jpg?v=20261215-real-photos-2",
-  "assets/vintage-lamp.svg": "assets/photos/vintage-lamp.jpg?v=20261215-real-photos-2",
-  "assets/pet-bed.svg": "assets/photos/pet-bed.jpg?v=20261215-real-photos-2",
-  "assets/photos/white-tee.jpg": "assets/photos/white-tee.jpg?v=20261215-real-photos-2",
-  "assets/photos/everyday-look.jpg": "assets/photos/everyday-look.jpg?v=20261215-real-photos-2",
-  "assets/photos/canvas-sneakers.jpg": "assets/photos/canvas-sneakers.jpg?v=20261215-real-photos-2",
-  "assets/photos/everyday-shoes.jpg": "assets/photos/everyday-shoes.jpg?v=20261215-real-photos-2",
-  "assets/photos/sunglasses.jpg": "assets/photos/sunglasses.jpg?v=20261215-real-photos-2",
-  "assets/photos/wristwatch.jpg": "assets/photos/wristwatch.jpg?v=20261215-real-photos-2",
+  "assets/stoneware-mug.svg": "assets/photos/stoneware-mug.jpg?v=20261215-visual-refresh-3",
+  "assets/everyday-tote.svg": "assets/photos/everyday-tote.jpg?v=20261215-visual-refresh-3",
+  "assets/portable-speaker.svg": "assets/photos/portable-speaker.jpg?v=20261215-visual-refresh-3",
+  "assets/linen-throw.svg": "assets/photos/linen-throw.jpg?v=20261215-visual-refresh-3",
+  "assets/field-bottle.svg": "assets/photos/field-bottle.jpg?v=20261215-visual-refresh-3",
+  "assets/sunny-print.svg": "assets/photos/sunny-print.jpg?v=20261215-visual-refresh-3",
+  "assets/leather-wallet.svg": "assets/photos/leather-wallet.jpg?v=20261215-visual-refresh-3",
+  "assets/plant-pot.svg": "assets/photos/plant-pot.jpg?v=20261215-visual-refresh-3",
+  "assets/beauty-balm.svg": "assets/photos/beauty-balm.jpg?v=20261215-visual-refresh-3",
+  "assets/trail-shoes.svg": "assets/photos/trail-shoes.jpg?v=20261215-visual-refresh-3",
+  "assets/kids-rainbow.svg": "assets/photos/kids-rainbow.jpg?v=20261215-visual-refresh-3",
+  "assets/book-cover.svg": "assets/photos/book-cover.jpg?v=20261215-visual-refresh-3",
+  "assets/pantry-honey.svg": "assets/photos/pantry-honey.jpg?v=20261215-visual-refresh-3",
+  "assets/jewelry-hoops.svg": "assets/photos/jewelry-hoops.jpg?v=20261215-visual-refresh-3",
+  "assets/vintage-lamp.svg": "assets/photos/vintage-lamp.jpg?v=20261215-visual-refresh-3",
+  "assets/pet-bed.svg": "assets/photos/pet-bed.jpg?v=20261215-visual-refresh-3",
+  "assets/photos/white-tee.jpg": "assets/photos/white-tee.jpg?v=20261215-visual-refresh-3",
+  "assets/photos/everyday-look.jpg": "assets/photos/everyday-look.jpg?v=20261215-visual-refresh-3",
+  "assets/photos/canvas-sneakers.jpg": "assets/photos/canvas-sneakers.jpg?v=20261215-visual-refresh-3",
+  "assets/photos/everyday-shoes.jpg": "assets/photos/everyday-shoes.jpg?v=20261215-visual-refresh-3",
+  "assets/photos/sunglasses.jpg": "assets/photos/sunglasses.jpg?v=20261215-visual-refresh-3",
+  "assets/photos/wristwatch.jpg": "assets/photos/wristwatch.jpg?v=20261215-visual-refresh-3",
 };
 
 const productGrid = document.querySelector("#product-grid");
@@ -174,7 +174,11 @@ function renderCategories() {
     const link = document.createElement("a");
     link.className = `category-tile tone-${category.tone}`;
     link.href = `index.html?category=${encodeURIComponent(category.name)}`;
-    link.innerHTML = `<span class="category-icon" aria-hidden="true">${category.icon}</span><span class="category-tile-label">${category.name}</span><span class="category-arrow" aria-hidden="true">↗</span>`;
+    link.innerHTML = `
+      ${category.cover ? `<img class="category-tile-image" src="${category.cover}?v=20261215-visual-refresh-3" alt="" loading="lazy" />` : ""}
+      <span class="category-tile-scrim" aria-hidden="true"></span>
+      <span class="category-tile-top"><span class="category-icon" aria-hidden="true">${category.icon}</span><span class="category-arrow" aria-hidden="true">↗</span></span>
+      <span class="category-tile-label">${category.name}</span>`;
     return link;
   }));
 }
@@ -203,7 +207,7 @@ function renderCategoryPage() {
     category.description || `Explore ${categoryProducts.length} thoughtful finds from independent shops in ${category.name.toLowerCase()}.`;
   document.querySelector("#category-breadcrumb-name").textContent = category.name;
   const image = document.querySelector("#category-cover-image");
-  image.src = `${coverImage}${coverImage.includes("?") ? "&" : "?"}v=20261215-real-photos-2`;
+  image.src = `${coverImage}${coverImage.includes("?") ? "&" : "?"}v=20261215-visual-refresh-3`;
   image.alt = coverProduct?.alt || `${category.name} collection`;
 }
 
