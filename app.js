@@ -50,6 +50,25 @@ const products = [
   { id: "pet-bandana", name: "Sunday-best pet bandana", shop: "Good Dog Goods", category: "Pets", price: 17, rating: 4.8, reviews: 12, badge: "Under $50", image: "assets/everyday-tote.svg", alt: "Cotton bandana for a pet", description: "A washable cotton bandana for the four-legged member of the family. Available in an easy-tie shape.", location: "Minneapolis, Minnesota" },
 ];
 
+const productPhotos = {
+  "assets/stoneware-mug.svg": "https://images.unsplash.com/photo-1514228742587-6b1558fcca3d?auto=format&fit=crop&w=900&q=85",
+  "assets/everyday-tote.svg": "https://images.unsplash.com/photo-1590874103328-eac38a683ce7?auto=format&fit=crop&w=900&q=85",
+  "assets/portable-speaker.svg": "https://images.unsplash.com/photo-1608043152269-423dbba4e7e1?auto=format&fit=crop&w=900&q=85",
+  "assets/linen-throw.svg": "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=900&q=85",
+  "assets/field-bottle.svg": "https://images.unsplash.com/photo-1602143407151-7111542de6e8?auto=format&fit=crop&w=900&q=85",
+  "assets/sunny-print.svg": "https://images.unsplash.com/photo-1541961017774-22349e4a1262?auto=format&fit=crop&w=900&q=85",
+  "assets/leather-wallet.svg": "https://images.unsplash.com/photo-1627123424574-724758594e93?auto=format&fit=crop&w=900&q=85",
+  "assets/plant-pot.svg": "https://images.unsplash.com/photo-1485955900006-10f4d324d411?auto=format&fit=crop&w=900&q=85",
+  "assets/beauty-balm.svg": "https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?auto=format&fit=crop&w=900&q=85",
+  "assets/trail-shoes.svg": "https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=900&q=85",
+  "assets/kids-rainbow.svg": "https://images.unsplash.com/photo-1599623560574-39d485900c95?auto=format&fit=crop&w=900&q=85",
+  "assets/book-cover.svg": "https://images.unsplash.com/photo-1544947950-fa07a98d237f?auto=format&fit=crop&w=900&q=85",
+  "assets/pantry-honey.svg": "https://images.unsplash.com/photo-1587049352851-8d4e89133924?auto=format&fit=crop&w=900&q=85",
+  "assets/jewelry-hoops.svg": "https://images.unsplash.com/photo-1611652022419-a9419f74343d?auto=format&fit=crop&w=900&q=85",
+  "assets/vintage-lamp.svg": "https://images.unsplash.com/photo-1507473885765-e6ed057f782c?auto=format&fit=crop&w=900&q=85",
+  "assets/pet-bed.svg": "https://images.unsplash.com/photo-1541599540903-216a46ca1dc0?auto=format&fit=crop&w=900&q=85",
+};
+
 const productGrid = document.querySelector("#product-grid");
 const emptyState = document.querySelector("#empty-state");
 const searchInput = document.querySelector("#search-input");
@@ -116,6 +135,10 @@ function formatPrice(price) {
   return new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" }).format(price);
 }
 
+function getProductPhoto(product) {
+  return productPhotos[product.image] || product.image;
+}
+
 function renderCategories() {
   const nav = document.querySelector("#category-nav");
   const categoryGrid = document.querySelector("#category-grid");
@@ -167,7 +190,7 @@ function renderProducts() {
     card.innerHTML = `
       <div class="product-image-wrap">
         <button class="product-image-trigger" type="button" data-details="${product.id}" aria-label="View ${product.name} details">
-          <img class="product-image" src="${product.image}" alt="${product.alt}" loading="lazy" />
+          <img class="product-image" src="${getProductPhoto(product)}" data-fallback="${product.image}" alt="${product.alt}" loading="lazy" referrerpolicy="no-referrer" />
         </button>
         ${product.badge ? `<span class="product-badge">${product.badge}</span>` : ""}
         <button class="favorite-button" type="button" aria-label="${favorites.has(product.id) ? "Remove" : "Add"} ${product.name} ${favorites.has(product.id) ? "from" : "to"} favorites" aria-pressed="${favorites.has(product.id)}" data-favorite="${product.id}">${favorites.has(product.id) ? "♥" : "♡"}</button>
@@ -210,7 +233,7 @@ function renderCart() {
     const item = document.createElement("article");
     item.className = "cart-item";
     item.innerHTML = `
-      <img src="${product.image}" alt="" />
+      <img src="${getProductPhoto(product)}" data-fallback="${product.image}" alt="" loading="lazy" referrerpolicy="no-referrer" />
       <div class="cart-item-info">
         <p>${product.shop}</p>
         <h3>${product.name}</h3>
@@ -276,7 +299,7 @@ function openDetails(id) {
   const product = products.find((item) => item.id === id);
   if (!product) return;
   detailContent.innerHTML = `
-    <div class="detail-image-wrap"><img src="${product.image}" alt="${product.alt}" /></div>
+    <div class="detail-image-wrap"><img src="${getProductPhoto(product)}" data-fallback="${product.image}" alt="${product.alt}" referrerpolicy="no-referrer" /></div>
     <div class="detail-copy">
       <p class="eyebrow">${product.category}</p>
       <p class="detail-shop">From <strong>${product.shop}</strong> · ${product.location}</p>
@@ -374,6 +397,12 @@ document.querySelector("#detail-close").addEventListener("click", () => productD
 productDialog.addEventListener("click", (event) => {
   if (event.target === productDialog) productDialog.close();
 });
+document.addEventListener("error", (event) => {
+  const image = event.target;
+  if (!(image instanceof HTMLImageElement) || !image.dataset.fallback || image.dataset.fallbackLoaded) return;
+  image.dataset.fallbackLoaded = "true";
+  image.src = image.dataset.fallback;
+}, true);
 document.addEventListener("keydown", (event) => {
   if (event.key === "Escape" && cartPanel.classList.contains("open")) setCartOpen(false);
 });

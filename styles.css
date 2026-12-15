@@ -76,8 +76,8 @@ h1, h2, p { margin-top: 0; }
 .hero-art { position: relative; min-height: 355px; margin-left: 12px; }
 .hero-art::before { position: absolute; top: 14px; right: 5px; width: 390px; height: 325px; border-radius: 49% 51% 0 0 / 48% 49% 0 0; background: #e7e8d9; content: ""; }
 .hero-image { position: absolute; background-size: cover; background-position: center; box-shadow: 0 16px 40px #33331e1a; }
-.hero-image-main { z-index: 1; top: 18px; right: 74px; width: 255px; height: 323px; border-radius: 47% 47% 5px 5px; background-image: url("assets/hero-room.svg"); }
-.hero-image-small { z-index: 2; right: 4px; bottom: 13px; width: 151px; height: 145px; border: 8px solid var(--paper); border-radius: 50% 50% 4px 4px; background-image: url("assets/plant-pot.svg"); }
+.hero-image-main { z-index: 1; top: 18px; right: 74px; width: 255px; height: 323px; border-radius: 47% 47% 5px 5px; background-image: url("https://images.unsplash.com/photo-1490312278390-ab64016e0aa9?auto=format&fit=crop&w=900&q=85"), url("assets/hero-room.svg"); }
+.hero-image-small { z-index: 2; right: 4px; bottom: 13px; width: 151px; height: 145px; border: 8px solid var(--paper); border-radius: 50% 50% 4px 4px; background-image: url("https://images.unsplash.com/photo-1494438639946-1ebd1d20bf85?auto=format&fit=crop&w=600&q=85"), url("assets/plant-pot.svg"); }
 .hero-sticker { position: absolute; z-index: 3; top: 12px; left: 8px; width: 80px; height: 80px; display: flex; align-items: center; justify-content: center; gap: 4px; transform: rotate(-12deg); border-radius: 50%; background: var(--lime); color: var(--green-dark); font-family: var(--serif); font-size: 15px; line-height: .95; text-align: center; }
 .sticker-star { font-size: 20px; }
 .hero-caption { position: absolute; right: 35px; bottom: -7px; display: flex; align-items: center; gap: 8px; color: #777e70; font-size: 9px; letter-spacing: .02em; }
@@ -122,7 +122,7 @@ h1, h2, p { margin-top: 0; }
 .browse-more p { margin: 14px 0 0; color: #888b83; font-size: 9px; }
 .browse-more strong { color: #5e655a; }
 .seller-banner { max-width: 1170px; min-height: 315px; margin: 0 auto 80px; display: grid; grid-template-columns: 1fr 1fr; background: #e9eee2; }
-.seller-banner-art { min-height: 315px; background: url("assets/maker-studio.svg") center 48% / cover; }
+.seller-banner-art { min-height: 315px; background: url("https://images.unsplash.com/photo-1565193566173-7a0ee3dbe261?auto=format&fit=crop&w=1200&q=85") center 48% / cover, url("assets/maker-studio.svg") center 48% / cover; }
 .seller-banner-copy { padding: 45px 10% 40px 12%; align-self: center; }
 .seller-banner-copy .eyebrow { margin-bottom: 10px; }
 .seller-banner h2 { font-size: clamp(30px, 3.5vw, 42px); line-height: 1.08; }
