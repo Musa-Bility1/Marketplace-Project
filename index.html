@@ -6,7 +6,7 @@
     <meta name="theme-color" content="#f7f6f2" />
     <meta
       name="description"
-      content="Discover thoughtful finds from independent sellers on LibCart."
+      content="Explore LibCart's sample marketplace storefront. Listings are examples; checkout is unavailable."
     />
     <title>LibCart — Find your kind of good</title>
     <link
@@ -14,13 +14,13 @@
       href="assets/favicon.svg"
       type="image/svg+xml"
     />
-    <link rel="stylesheet" href="styles.css?v=20261215-visual-refresh-4" />
-    <script src="app.js?v=20261215-visual-refresh-3" defer></script>
+    <link rel="stylesheet" href="styles.css?v=20261215-preview-polish-1" />
+    <script src="app.js?v=20261215-preview-polish-1" defer></script>
   </head>
   <body>
     <div class="announcement">
-      <span>Good finds, good people.</span>
-      <span class="announcement-note">A marketplace made for the curious</span>
+      <span class="announcement-tag">Storefront preview</span>
+      <span>Sample catalog · checkout is not enabled</span>
     </div>
 
     <header class="site-header">
@@ -40,7 +40,7 @@
       </form>
 
       <div class="header-actions">
-        <button class="text-button seller-link" type="button">Sell on LibCart</button>
+        <button class="text-button seller-link" type="button" disabled>Selling soon</button>
         <button
           class="cart-button"
           id="cart-open"
@@ -65,7 +65,7 @@
       <section class="category-masthead" id="category-masthead" aria-labelledby="category-page-title" hidden>
         <div class="category-cover">
           <img id="category-cover-image" src="" alt="" />
-          <span class="cover-label">Independent finds, picked for you</span>
+          <span class="cover-label">LibCart category preview</span>
         </div>
         <div class="category-intro">
           <p class="category-breadcrumb"><a href="index.html">Discover</a><span aria-hidden="true">/</span><span id="category-breadcrumb-name"></span></p>
@@ -78,33 +78,28 @@
 
       <section class="hero" aria-labelledby="hero-title">
         <div class="hero-copy">
-          <p class="eyebrow"><span class="eyebrow-dot"></span> A little less ordinary</p>
-          <h1 id="hero-title">Find your<br />kind of <em>good.</em></h1>
+          <p class="eyebrow"><span class="eyebrow-dot"></span> Meet your next favorite thing</p>
+          <h1 id="hero-title">Good things.<br /><em>Good people.</em></h1>
           <p class="hero-description">
-            The pieces you didn’t know you were looking for, from people who care about what they make.
+            A fresh take on the marketplace—thoughtful finds, independent-shop inspiration, and room for your next discovery.
           </p>
-          <a class="hero-cta" href="#discover">Explore the marketplace <span aria-hidden="true">↗</span></a>
-          <div class="hero-proof">
-            <div class="avatar-stack" aria-hidden="true">
-              <span>J</span><span>M</span><span>A</span><span>+</span>
-            </div>
-            <p><strong>Made by real people.</strong><br />Found by people like you.</p>
-          </div>
+          <a class="hero-cta" href="#discover">Explore the sample collection <span aria-hidden="true">↗</span></a>
+          <p class="hero-note">A work in progress, built for independent shops.</p>
         </div>
         <div class="hero-art" aria-label="A curated collection of home and lifestyle finds" role="img">
           <div class="hero-image hero-image-main"></div>
           <div class="hero-image hero-image-small"></div>
           <div class="hero-sticker"><span>good<br />things</span><span class="sticker-star">✳</span></div>
-          <div class="hero-caption"><span class="caption-line"></span> Small batch, big feeling</div>
+          <div class="hero-caption"><span class="caption-line"></span> A marketplace in the making</div>
         </div>
         <div class="hero-index" aria-hidden="true">01 / 04</div>
       </section>
 
       <section class="trust-strip" aria-label="Marketplace values">
-        <p><span>✳</span> Independent sellers</p>
-        <p><span>↗</span> Carefully picked</p>
-        <p><span>♡</span> Made to be kept</p>
-        <p><span>✦</span> Good things travel</p>
+        <p><span>✳</span> 15 categories to explore</p>
+        <p><span>↗</span> Real product photography</p>
+        <p><span>♡</span> Save favorites on this device</p>
+        <p><span>✦</span> A marketplace in progress</p>
       </section>
 
       <section class="category-section" id="category-section" aria-labelledby="category-title">
@@ -121,7 +116,7 @@
       <section class="discover-section" id="discover">
         <div class="section-heading">
           <div>
-            <p class="eyebrow">The good stuff</p>
+            <p class="eyebrow">The sample collection</p>
             <h2 id="discover-title">Worth a closer look<span>.</span></h2>
             <p class="results-count" id="results-count"></p>
           </div>
@@ -131,32 +126,28 @@
               <option value="featured">Featured</option>
               <option value="price-low">Price: low to high</option>
               <option value="price-high">Price: high to low</option>
-              <option value="rating">Top rated</option>
             </select>
           </label>
         </div>
         <div class="filter-row" aria-label="Quick filters">
           <button class="filter-chip selected" type="button" data-filter="All">Everything</button>
-          <button class="filter-chip" type="button" data-filter="Bestseller">Bestsellers</button>
-          <button class="filter-chip" type="button" data-filter="Just in">Just in</button>
           <button class="filter-chip" type="button" data-filter="Under $50">Under $50</button>
-          <button class="filter-chip" type="button" data-filter="Handmade">Handmade</button>
         </div>
         <div class="product-grid" id="product-grid" aria-live="polite"></div>
         <p class="empty-state" id="empty-state" hidden>No finds match that search. Try another one.</p>
         <div class="browse-more" id="browse-more">
           <button class="outline-button" id="show-more" type="button">Show more good stuff <span>↓</span></button>
-          <p>Thoughtful finds from <strong>small shops everywhere.</strong></p>
+          <p>These are <strong>example listings</strong>, not live inventory.</p>
         </div>
       </section>
 
       <section class="seller-banner">
         <div class="seller-banner-art" role="img" aria-label="A maker's hands creating a ceramic vase"></div>
         <div class="seller-banner-copy">
-          <p class="eyebrow">Your shop, your story</p>
-          <h2>Have something<br />good to share?</h2>
-          <p>Meet your next favorite customers. We’ll make room for the things you make, find, and love.</p>
-          <button class="dark-button seller-link" type="button">Meet your marketplace <span>↗</span></button>
+          <p class="eyebrow">For independent sellers</p>
+          <h2>Your shop deserves<br />a good place to grow.</h2>
+          <p>Seller onboarding is part of the next phase. We’re shaping the tools sellers will need to share their work and manage orders.</p>
+          <button class="dark-button seller-link" type="button" disabled>Seller accounts are not open yet</button>
         </div>
       </section>
     </main>
@@ -166,7 +157,7 @@
         <span class="wordmark-icon" aria-hidden="true">l</span>
         <span>libcart</span>
       </a>
-      <p>Good finds. Good people. © <span id="current-year"></span> LibCart. · Photography via <a href="https://unsplash.com/license" target="_blank" rel="noreferrer">Unsplash</a>.</p>
+      <p>LibCart storefront preview · © <span id="current-year"></span> · Photography via <a href="https://unsplash.com/license" target="_blank" rel="noreferrer">Unsplash</a>.</p>
       <a href="#discover">Back to the good stuff ↑</a>
     </footer>
 
@@ -180,10 +171,7 @@
         <button class="icon-button" id="cart-close" type="button" aria-label="Close shopping bag">×</button>
       </div>
       <div class="cart-items" id="cart-items"></div>
-      <div class="shipping-progress" id="shipping-progress" hidden>
-        <p id="shipping-message"></p>
-        <div class="shipping-track"><span id="shipping-fill"></span></div>
-      </div>
+      <p class="cart-preview-note">Your bag is saved on this device. This preview does not accept or process orders.</p>
       <div class="cart-empty" id="cart-empty">
         <span aria-hidden="true">✳</span>
         <p>Your bag’s taking a little breather.</p>
@@ -191,8 +179,8 @@
       </div>
       <div class="cart-summary" id="cart-summary" hidden>
         <div><span>Subtotal</span><strong id="cart-subtotal">$0.00</strong></div>
-        <p>Shipping and any applicable taxes calculated at checkout.</p>
-        <button class="dark-button checkout-button" id="checkout-button" type="button">Continue to checkout <span>↗</span></button>
+        <p>Prices shown are sample content. Shipping, taxes, and live inventory are not connected.</p>
+        <button class="dark-button checkout-button" id="checkout-button" type="button" disabled>Checkout is not available yet</button>
       </div>
     </aside>
     <dialog class="product-dialog" id="product-dialog" aria-labelledby="detail-name">

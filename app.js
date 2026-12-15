@@ -98,7 +98,7 @@ const cartTitleCount = document.querySelector("#cart-title-count");
 const cartSubtotal = document.querySelector("#cart-subtotal");
 const cartEmpty = document.querySelector("#cart-empty");
 const cartSummary = document.querySelector("#cart-summary");
-const shippingProgress = document.querySelector("#shipping-progress");
+const cartPreviewNote = document.querySelector(".cart-preview-note");
 const toast = document.querySelector("#toast");
 const productDialog = document.querySelector("#product-dialog");
 const detailContent = document.querySelector("#detail-content");
@@ -175,7 +175,7 @@ function renderCategories() {
     link.className = `category-tile tone-${category.tone}`;
     link.href = `index.html?category=${encodeURIComponent(category.name)}`;
     link.innerHTML = `
-      ${category.cover ? `<img class="category-tile-image" src="${category.cover}?v=20261215-visual-refresh-3" alt="" loading="lazy" />` : ""}
+      ${category.cover ? `<img class="category-tile-image" src="${category.cover}?v=20261215-preview-polish-1" alt="" loading="lazy" />` : ""}
       <span class="category-tile-scrim" aria-hidden="true"></span>
       <span class="category-tile-top"><span class="category-icon" aria-hidden="true">${category.icon}</span><span class="category-arrow" aria-hidden="true">↗</span></span>
       <span class="category-tile-label">${category.name}</span>`;
@@ -207,7 +207,7 @@ function renderCategoryPage() {
     category.description || `Explore ${categoryProducts.length} thoughtful finds from independent shops in ${category.name.toLowerCase()}.`;
   document.querySelector("#category-breadcrumb-name").textContent = category.name;
   const image = document.querySelector("#category-cover-image");
-  image.src = `${coverImage}${coverImage.includes("?") ? "&" : "?"}v=20261215-visual-refresh-3`;
+  image.src = `${coverImage}${coverImage.includes("?") ? "&" : "?"}v=20261215-preview-polish-1`;
   image.alt = coverProduct?.alt || `${category.name} collection`;
 }
 
@@ -216,17 +216,13 @@ function getVisibleProducts() {
   let visible = products.filter((product) => {
     const matchesCategory = activeCategory === "All" || product.category === activeCategory;
     const matchesFilter = activeFilter === "All"
-      || (activeFilter === "Bestseller" && product.badge === "Bestseller")
-      || (activeFilter === "Just in" && product.badge === "Just in")
-      || (activeFilter === "Under $50" && product.price < 50)
-      || (activeFilter === "Handmade" && (product.handmade || product.badge === "Handmade"));
+      || (activeFilter === "Under $50" && product.price < 50);
     const matchesSearch = `${product.name} ${product.shop} ${product.category} ${product.description}`.toLowerCase().includes(search);
     return matchesCategory && matchesFilter && matchesSearch;
   });
 
   if (sortSelect.value === "price-low") visible = visible.sort((a, b) => a.price - b.price);
   if (sortSelect.value === "price-high") visible = visible.sort((a, b) => b.price - a.price);
-  if (sortSelect.value === "rating") visible = visible.sort((a, b) => b.rating - a.rating);
   return visible;
 }
 
@@ -241,14 +237,14 @@ function renderProducts() {
         <button class="product-image-trigger" type="button" data-details="${product.id}" aria-label="View ${product.name} details">
           <img class="product-image" src="${getProductPhoto(product)}" data-fallback="${product.image}" alt="${product.alt}" loading="lazy" referrerpolicy="no-referrer" />
         </button>
-        ${product.badge ? `<span class="product-badge">${product.badge}</span>` : ""}
+        <span class="product-badge">Sample listing</span>
         <button class="favorite-button" type="button" aria-label="${favorites.has(product.id) ? "Remove" : "Add"} ${product.name} ${favorites.has(product.id) ? "from" : "to"} favorites" aria-pressed="${favorites.has(product.id)}" data-favorite="${product.id}">${favorites.has(product.id) ? "♥" : "♡"}</button>
         <button class="add-button" type="button" aria-label="Add ${product.name} to bag" data-add="${product.id}">+</button>
       </div>
       <div class="product-meta">
-        <p class="product-shop">${product.shop}</p>
+        <p class="product-shop">Example shop · ${product.shop}</p>
         <div class="product-name-row"><button type="button" class="product-name" data-details="${product.id}">${product.name}</button><span class="product-price">${formatPrice(product.price)}</span></div>
-        <div class="product-rating"><span>★</span> ${product.rating.toFixed(1)} <span class="review-count">(${product.reviews})</span></div>
+        <p class="product-category">${product.category}</p>
       </div>`;
     return card;
   }));
@@ -259,7 +255,7 @@ function renderProducts() {
   const headingAccent = document.createElement("span");
   headingAccent.textContent = ".";
   heading.append(headingAccent);
-  document.querySelector("#results-count").textContent = `${visible.length} thoughtful finds${activeCategory === "All" ? "" : ` in ${activeCategory}`}`;
+  document.querySelector("#results-count").textContent = `${visible.length} sample listing${visible.length === 1 ? "" : "s"}${activeCategory === "All" ? "" : ` in ${activeCategory}`}`;
   document.querySelector("#show-more").hidden = visible.length <= visibleLimit;
   document.querySelector("#browse-more").hidden = visible.length === 0;
 }
@@ -268,28 +264,19 @@ function renderCart() {
   const entries = [...cart].map(([id, quantity]) => ({ product: products.find((product) => product.id === id), quantity })).filter((entry) => entry.product);
   const totalItems = entries.reduce((sum, entry) => sum + entry.quantity, 0);
   const subtotal = entries.reduce((sum, entry) => sum + entry.product.price * entry.quantity, 0);
-  const shippingGoal = 75;
-
   cartCount.textContent = totalItems > 99 ? "99+" : String(totalItems);
   cartTitleCount.textContent = `(${totalItems})`;
   cartEmpty.hidden = totalItems > 0;
   cartItems.hidden = totalItems === 0;
   cartSummary.hidden = totalItems === 0;
-  shippingProgress.hidden = totalItems === 0;
-  if (totalItems) {
-    const remaining = Math.max(0, shippingGoal - subtotal);
-    document.querySelector("#shipping-message").textContent = remaining
-      ? `You're ${formatPrice(remaining)} away from free shipping`
-      : "You've unlocked free shipping!";
-    document.querySelector("#shipping-fill").style.width = `${Math.min(100, (subtotal / shippingGoal) * 100)}%`;
-  }
+  cartPreviewNote.hidden = totalItems === 0;
   cartItems.replaceChildren(...entries.map(({ product, quantity }) => {
     const item = document.createElement("article");
     item.className = "cart-item";
     item.innerHTML = `
       <img src="${getProductPhoto(product)}" data-fallback="${product.image}" alt="" loading="lazy" referrerpolicy="no-referrer" />
       <div class="cart-item-info">
-        <p>${product.shop}</p>
+        <p>Example shop · ${product.shop}</p>
         <h3>${product.name}</h3>
         <div class="quantity-control" aria-label="Quantity">
           <button type="button" aria-label="Remove one ${product.name}" data-quantity="${product.id}" data-change="-1">−</button>
@@ -349,13 +336,12 @@ function openDetails(id) {
   detailContent.innerHTML = `
     <div class="detail-image-wrap"><img src="${getProductPhoto(product)}" data-fallback="${product.image}" alt="${product.alt}" referrerpolicy="no-referrer" /></div>
     <div class="detail-copy">
-      <p class="eyebrow">${product.category}</p>
-      <p class="detail-shop">From <strong>${product.shop}</strong> · ${product.location}</p>
+      <p class="eyebrow">${product.category} · Sample listing</p>
+      <p class="detail-shop">Example shop · <strong>${product.shop}</strong> · ${product.location}</p>
       <h2 id="detail-name">${product.name}</h2>
-      <p class="detail-rating"><span>★</span> ${product.rating.toFixed(1)} · ${product.reviews} reviews</p>
       <p class="detail-price">${formatPrice(product.price)}</p>
       <p class="detail-description">${product.description}</p>
-      <p class="detail-shipping"><span aria-hidden="true">↗</span> Ships from ${product.location}. Seller dispatches in 2–3 business days.</p>
+      <p class="detail-shipping"><span aria-hidden="true">ⓘ</span> Example listing for preview only. Seller, price, availability, and delivery details are not verified.</p>
       <div class="detail-actions">
         <button class="dark-button detail-add" type="button" data-detail-add="${product.id}">Add to bag <span>↗</span></button>
         <button class="detail-favorite" type="button" data-detail-favorite="${product.id}" aria-pressed="${favorites.has(product.id)}">${favorites.has(product.id) ? "♥ Saved" : "♡ Save"}</button>
@@ -445,12 +431,6 @@ document.addEventListener("error", (event) => {
 }, true);
 document.addEventListener("keydown", (event) => {
   if (event.key === "Escape" && cartPanel.classList.contains("open")) setCartOpen(false);
-});
-document.querySelector("#checkout-button").addEventListener("click", () => {
-  showToast("Demo checkout only — connect a payment provider to take orders.");
-});
-document.querySelectorAll(".seller-link").forEach((button) => {
-  button.addEventListener("click", () => showToast("Seller sign-up is coming soon."));
 });
 document.querySelector("#show-more").addEventListener("click", () => {
   visibleLimit += pageSize;
