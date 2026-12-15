@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="market" x1="7" y1="6" x2="57" y2="59" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#426c50"/>
+      <stop offset="1" stop-color="#203b2c"/>
+    </linearGradient>
+    <linearGradient id="bag" x1="18" y1="21" x2="47" y2="54" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#e4f6b3"/>
+      <stop offset="1" stop-color="#b9dd79"/>
+    </linearGradient>
+  </defs>
+  <rect x="3" y="3" width="58" height="58" rx="19" fill="url(#market)"/>
+  <path d="M17 25h30l-3.1 27H20.1L17 25Z" fill="url(#bag)"/>
+  <path d="M24 26v-4a8 8 0 0 1 16 0v4" stroke="#f5ffe5" stroke-linecap="round" stroke-width="3.5"/>
+  <path d="M23 36h18" stroke="#355b45" stroke-linecap="round" stroke-width="2.5" opacity=".5"/>
+  <path d="m47 9 2.5 5.2 5.5 2.3-5.5 2.4-2.5 5.1-2.4-5.1-5.4-2.4 5.4-2.3L47 9Z" fill="#ffc76d"/>
+</svg>

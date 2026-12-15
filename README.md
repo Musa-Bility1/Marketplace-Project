@@ -1,4 +1,4 @@
-# LibCart
+# LibMarket
 
 A responsive general-marketplace storefront prototype built with plain HTML, CSS, and JavaScript. No build step or external image/font service is required.
 

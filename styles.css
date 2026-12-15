@@ -39,8 +39,8 @@ a { color: inherit; text-decoration: none; }
 .announcement-tag { padding: 4px 8px; border: 1px solid #ffffff62; border-radius: 3px; color: #f0dfab; font-size: 9px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
 .announcement-note { color: #c3d1c5; }
 .site-header { max-width: 1320px; height: 82px; margin: auto; padding: 0 44px; display: grid; grid-template-columns: 1fr minmax(280px, 490px) 1fr; align-items: center; gap: 38px; }
-.wordmark { display: inline-flex; align-items: center; gap: 9px; width: fit-content; font-family: Manrope, sans-serif; font-size: 23px; font-weight: 800; letter-spacing: -.07em; }
-.wordmark-icon { width: 26px; height: 26px; border-radius: 9px 9px 9px 2px; display: grid; place-items: center; background: var(--green); color: var(--lime); font-family: var(--serif); font-size: 23px; font-style: italic; line-height: 1; letter-spacing: -.08em; }
+.wordmark { display: inline-flex; align-items: center; gap: 9px; width: fit-content; font-family: Manrope, sans-serif; font-size: 23px; font-weight: 800; letter-spacing: -.045em; }
+.brand-mark { width: 36px; height: 36px; display: block; flex: 0 0 auto; filter: drop-shadow(0 3px 5px #1a2e2240); }
 .search { height: 43px; padding: 0 5px 0 14px; display: flex; align-items: center; gap: 10px; border: 1px solid #e6e4dc; border-radius: 7px; background: var(--white); }
 .search svg { width: 17px; height: 17px; fill: none; stroke: #777d73; stroke-width: 1.7; flex: 0 0 auto; }
 .search input { width: 100%; min-width: 0; border: 0; outline: 0; background: transparent; color: var(--ink); font-size: 12px; }
@@ -134,7 +134,7 @@ h1, h2, p { margin-top: 0; }
 .dark-button span { padding-left: 12px; font-size: 13px; }
 .site-footer { min-height: 93px; padding: 0 max(7.5%, calc((100% - 1170px) / 2)); display: flex; align-items: center; justify-content: space-between; border-top: 1px solid var(--line); }
 .footer-wordmark { font-size: 17px; }
-.footer-wordmark .wordmark-icon { width: 22px; height: 22px; font-size: 19px; }
+.footer-wordmark .brand-mark { width: 28px; height: 28px; }
 .site-footer p, .site-footer > a:last-child { margin: 0; color: #858980; font-size: 9px; }
 .site-footer > a:last-child { color: var(--green-dark); font-weight: 700; }
 

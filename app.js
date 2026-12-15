@@ -194,14 +194,14 @@ function renderCategoryPage() {
   document.body.classList.toggle("is-category-page", isCategoryPage);
 
   if (!category) {
-    document.title = "LibCart — Find your kind of good";
+    document.title = "LibMarket — Find your kind of good";
     return;
   }
 
   const categoryProducts = products.filter((product) => product.category === category.name);
   const coverProduct = categoryProducts[0];
   const coverImage = category.cover || (coverProduct ? getProductPhoto(coverProduct) : "assets/photos/hero-room.jpg");
-  document.title = `${category.name} — LibCart`;
+  document.title = `${category.name} — LibMarket`;
   document.querySelector("#category-page-title").textContent = `Shop ${category.name}`;
   document.querySelector("#category-page-description").textContent =
     category.description || `Explore ${categoryProducts.length} thoughtful finds from independent shops in ${category.name.toLowerCase()}.`;
