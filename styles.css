@@ -427,3 +427,42 @@ body.cart-open { overflow: hidden; }
   font-weight: 700;
   text-shadow: 0 1px 5px #000b;
 }
+
+body { font-family: "Segoe UI", Arial, sans-serif; }
+.wordmark { font-size: 25px; }
+.search input, .search button { font-size: 14px; }
+.category-link { color: #4a544b; font-size: 13px; font-weight: 600; }
+.eyebrow { font-size: 12px; font-weight: 800; }
+.hero h1 { font-family: "Segoe UI", Arial, sans-serif; font-size: clamp(62px, 6.7vw, 88px); font-weight: 800; letter-spacing: -.065em; line-height: 1.02; }
+.hero h1 em { font-weight: 600; }
+.hero-description { max-width: 440px; color: #4f584f; font-size: 17px; font-weight: 500; line-height: 1.65; }
+.hero-cta { font-size: 15px; font-weight: 800; }
+.hero-note { margin: 15px 0 0; color: #586258; font-size: 13px; font-weight: 600; line-height: 1.5; }
+.trust-strip p { color: #455046; font-size: 13px; font-weight: 700; }
+.section-heading h2, .seller-banner h2 { font-family: "Segoe UI", Arial, sans-serif; font-weight: 750; }
+.category-heading h2 { font-size: clamp(30px, 3.2vw, 39px); }
+.category-tile .category-tile-label { font-size: 14px; font-weight: 800; }
+.filter-chip { font-size: 13px; font-weight: 650; }
+.sort-control, .sort-control select { font-size: 13px; }
+.product-shop { color: #555f56; font-size: 12px; font-weight: 600; }
+.product-name { color: #293229; font-size: 15px; font-weight: 700; }
+.product-price { color: #293229; font-size: 15px; font-weight: 800; }
+.product-category, .results-count { color: #555f56; font-size: 12px; font-weight: 500; }
+.product-badge { font-size: 10px; font-weight: 800; }
+.seller-banner-copy > p:not(.eyebrow) { color: #4f584f; font-size: 14px; }
+.dark-button, .outline-button, .subtle-button { font-size: 13px; font-weight: 800; }
+.site-footer p, .site-footer > a:last-child { color: #545d54; font-size: 12px; }
+
+@media (max-width: 640px) {
+  .wordmark { font-size: 22px; }
+  .category-link { font-size: 13px; }
+  .hero h1 { font-size: 62px; }
+  .hero-description { font-size: 16px; }
+  .hero-cta { font-size: 14px; }
+  .trust-strip p { font-size: 11px; }
+  .category-tile .category-tile-label { font-size: 11px; }
+  .product-shop { font-size: 10px; }
+  .product-name { font-size: 12px; }
+  .product-price { font-size: 13px; }
+  .product-category { font-size: 10px; }
+}
