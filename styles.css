@@ -466,3 +466,25 @@ body { font-family: "Segoe UI", Arial, sans-serif; }
   .product-price { font-size: 13px; }
   .product-category { font-size: 10px; }
 }
+
+.category-nav { background: #fffefa; }
+.category-link { padding: 0 10px; color: #364439; font-size: 14px; font-weight: 700; }
+.category-link:hover { color: var(--green-dark); background: #edf1e9; }
+.category-link.active { color: var(--green-dark); font-weight: 800; }
+.category-link.active::after { right: 10px; left: 10px; height: 3px; }
+.category-heading h2 { font-weight: 800; }
+.subtle-button { padding: 10px 13px; border: 1px solid var(--green-dark); border-radius: 4px; background: var(--green-dark); color: white; font-size: 12px; }
+.subtle-button:hover { background: #355b45; }
+.category-tile { min-height: 132px; border-radius: 8px; }
+.category-tile-scrim { background: linear-gradient(180deg, #121a1130 0%, #121a1168 48%, #101a10e8 100%); }
+.category-tile-top .category-icon { width: 34px; height: 34px; border-color: #ffffffc7; background: #18251d75; font-size: 19px; }
+.category-tile .category-tile-label { max-width: 155px; font-size: 15px; font-weight: 800; line-height: 1.25; text-shadow: 0 2px 8px #000e; }
+
+@media (max-width: 640px) {
+  .category-nav { gap: 16px; }
+  .category-link { padding: 0 7px; font-size: 13px; }
+  .category-link.active::after { right: 7px; left: 7px; }
+  .category-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .category-tile { min-height: 118px; padding: 12px; }
+  .category-tile .category-tile-label { max-width: 135px; font-size: 13px; }
+}
